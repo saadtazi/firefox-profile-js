@@ -8,5 +8,4 @@ examples/
 test/
 .coveralls.yml
 .jshintrc
-Gruntfile.js
 secret.config.*
