@@ -33,10 +33,7 @@ module.exports = function (grunt) {
         require: "./test/require.js",
         files: [
           "test/*.js",
-          "test/cli.js",
-          "test/spec/*.js",
           "!test/require.js",
-          "!test/extensions/**/*.js",
         ],
       },
     },

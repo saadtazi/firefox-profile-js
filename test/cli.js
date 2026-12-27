@@ -32,10 +32,8 @@ describe('firefox profile command line interface (CLI)', function() {
     });
   });
 
-  // can't really test this on travis-ci...
-  describe.skip('when called with -p or --profile param', function () {
-    it('should copy an existing profile');
-  });
+  // -p/--profile param test removed: requires specific user profile setup,
+  // not feasible in CI or cross-platform without a real Firefox installation.
 
   describe('when called with -c or --copy param', function () {
     it('should copy an existing profile folder', function (done) {

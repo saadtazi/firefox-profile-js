@@ -287,7 +287,7 @@ describe('firefox_profile', function () {
       );
     });
   });
-  describe.skip('#encoded', function () {
+  describe('#encoded', function () {
     var spy;
     beforeEach(function () {
       spy = sinon.spy(fp, 'updatePreferences');

@@ -78,19 +78,20 @@
   ],
   "devDependencies": {
     "blanket": "~1.2.x",
-    "chai": "~1.9.x",
-    "chai-as-promised": "~4.2.x",
-    "chai-fs": "~0.1.x",
+    "chai": "^5.3.3",
+    "chai-as-promised": "^7.1.2",
+    "chai-fs": "^2.0.0",
     "grunt": "^1.0.4",
     "grunt-apidox": "~0.1.4",
     "grunt-contrib-watch": "^1.1.0",
     "grunt-mocha-cov": "^0.4.0",
-    "mocha": "^8.1.3",
+    "mocha": "^10.8.2",
     "mocha-lcov-reporter": "1.3.0",
     "request": "^2.88.0",
-    "sinon": "~1.12.x",
-    "sinon-chai": "~2.7.x",
-    "wd": "^1.11.4"
+    "sinon": "^19.0.5",
+    "sinon-chai": "^3.7.0",
+    "wd": "^1.11.4",
+    "yargs": "^18.2.1"
   },
   "dependencies": {
     "adm-zip": "~0.6.x",

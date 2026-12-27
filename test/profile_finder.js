@@ -10,7 +10,7 @@ describe('profile_finder', function () {
   'use strict';
 
   beforeEach(function () {
-    sandbox = sinon.sandbox.create();
+    sandbox = sinon.createSandbox();
   });
 
   afterEach(function () {
@@ -92,15 +92,17 @@ describe('profile_finder', function () {
       var self = this;
       finder = new Finder(__dirname);
       finder.readProfiles(function () {
-        self.readProfilesSpy.reset();
+        var callCountAfterFirstRead = self.readProfilesSpy.callCount;
         // no callback needed
         var dftProfile = finder.getPath('default');
-        expect(self.readProfilesSpy).to.not.be.calledOnce;
+        expect(self.readProfilesSpy.callCount).to.equal(callCountAfterFirstRead);
         expect(dftProfile).to.eql(path.join(__dirname, 'empty-profile'));
 
         // but you can for consistency...
         finder.getPath('default', function (err, defaultProfile) {
-          expect(self.readProfilesSpy).to.not.be.calledOnce;
+          expect(self.readProfilesSpy.callCount).to.equal(
+            callCountAfterFirstRead
+          );
           expect(defaultProfile).to.eql(path.join(__dirname, 'empty-profile'));
           done();
         });
