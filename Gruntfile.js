@@ -5,7 +5,7 @@ module.exports = function (grunt) {
   grunt.loadNpmTasks("grunt-mocha-cov");
 
   var coverallsRepoToken = process.env.COVERALLS_REPO_TOKEN,
-    coveralls = { serviceName: "travis-ci" };
+    coveralls = {};
 
   // for local run...
   if (coverallsRepoToken) {
@@ -52,7 +52,7 @@ module.exports = function (grunt) {
     },
   });
 
-  grunt.registerTask("travis", ["mochacov:unit"]);
+  grunt.registerTask("ci", ["mochacov:unit"]);
 
   grunt.registerTask("docs", "apidox");
 };

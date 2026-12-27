@@ -8,7 +8,7 @@
     "test": "test"
   },
   "scripts": {
-    "test": "grunt travis",
+    "test": "mocha --require ./test/require.js test/*.js",
     "blanket": {
       "pattern": [
         "/lib/firefox_profile"

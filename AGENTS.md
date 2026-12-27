@@ -27,7 +27,6 @@ examples/               # Usage examples
 | Command | Purpose |
 |---------|---------|
 | `npm test` | Run full test suite (Mocha + mochacov) |
-| `grunt travis` | Alias for `npm test` — what CI runs |
 | `grunt mochacov:coverage` | Generate HTML coverage report (`coverage/coverage.html`) |
 | `grunt docs` | Regenerate API docs in `doc/` |
 
@@ -68,7 +67,6 @@ When adding new features, prefer the callback style to match existing code. If y
 ## CI
 
 - GitHub Actions: runs `npm test` on Node 18, 20, 22 against every push and PR.
-- Travis CI is still present (`build/test`) for legacy coverage but GHA is the primary pipeline.
 
 ## Dependency notes
 

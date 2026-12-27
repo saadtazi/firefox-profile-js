@@ -6,7 +6,6 @@ coverage/
 doc/
 examples/
 test/
-.travis.yml
 .coveralls.yml
 .jshintrc
 Gruntfile.js
