@@ -1,7 +1,7 @@
 {
   "name": "firefox-profile",
-  "version": "4.7.1",
-  "description": "firefox profile for selenium WebDriverJs, admc/wd or any other node selenium driver that supports capabilities",
+  "version": "4.8.0",
+  "description": "firefox profile for selenium WebDriverJs or any other node selenium driver that supports capabilities",
   "type": "module",
   "main": "lib/firefox_profile.js",
   "module": "lib/firefox_profile.js",
