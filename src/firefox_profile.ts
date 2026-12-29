@@ -388,7 +388,7 @@ export class FirefoxProfile {
     } else if (value === false) {
       cleanValue = 'false';
     } else if (typeof value === 'string') {
-      cleanValue = '"' + value.replace('\n', '\\n') + '"';
+      cleanValue = JSON.stringify(value);
     } else {
       cleanValue = parseInt(String(value), 10).toString();
     }
@@ -613,7 +613,7 @@ export class FirefoxProfile {
 
   _readExistingUserjs(): void {
     const self = this;
-    const regExp = /user_pref\(['"](.*)["'],\s*(.*)\)/;
+    const regExp = /user_pref\(['"](.*?)['"],\s*(.*)\)/;
     const contentLines = fs.readFileSync(this.userPrefs, 'utf8').split('\n');
     contentLines.forEach(function (line) {
       const found = line.match(regExp);
