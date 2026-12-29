@@ -1,12 +1,7 @@
-var FirefoxProfile;
-try {
-  FirefoxProfile = require('../lib/firefox_profile');
-} catch (e) {
-  FirefoxProfile = require('firefox-profile');
-}
+import Finder from '../lib/profile_finder.js';
 
-var t = new FirefoxProfile.Finder();
-t.readProfiles(function () {
+const t = new Finder();
+t.readProfiles(() => {
   console.log(t.profiles);
   console.log('>> ', t.getPath('default'));
   console.log('>> ', t.getPath('test-ext-user'));
