@@ -314,4 +314,46 @@ describe("firefox_profile", () => {
       expect(fs.existsSync(fp.path())).toBe(false);
     });
   });
+
+  describe("Compatibility and Fixes", () => {
+    it("should support CommonJS require() interop", async () => {
+      const { createRequire } = await import("node:module");
+      const require = createRequire(import.meta.url);
+      const CjsFP = require("../lib/firefox_profile.js");
+      expect(CjsFP).toBeDefined();
+      expect(typeof CjsFP).toBe("function");
+      expect(typeof CjsFP.copy).toBe("function");
+      expect(typeof CjsFP.Finder).toBe("function");
+      const instance = new CjsFP();
+      expect(instance).toBeInstanceOf(CjsFP);
+      await instance.deleteDir();
+    });
+
+    it("should support prototype .encode method", () => {
+      expect(typeof fp.encode).toBe("function");
+      expect(typeof FirefoxProfile.prototype.encode).toBe("function");
+    });
+
+    it("should not call callback twice if callback throws", async () => {
+      let callCount = 0;
+      const errorThrowingCb = () => {
+        callCount++;
+        throw new Error("First call error");
+      };
+
+      await new Promise<void>((resolve) => {
+        const originalListeners = process.listeners("unhandledRejection");
+        process.removeAllListeners("unhandledRejection");
+        process.once("unhandledRejection", (err: any) => {
+          expect(err.message).toBe("First call error");
+          expect(callCount).toBe(1);
+          for (const listener of originalListeners) {
+            process.addListener("unhandledRejection", listener as any);
+          }
+          resolve();
+        });
+        fp.encoded(errorThrowingCb as any);
+      });
+    });
+  });
 });

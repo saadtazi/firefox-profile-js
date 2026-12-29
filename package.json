@@ -1,6 +1,6 @@
 {
   "name": "firefox-profile",
-  "version": "4.8.0",
+  "version": "5.0.0",
   "description": "firefox profile for selenium WebDriverJs or any other node selenium driver that supports capabilities",
   "type": "module",
   "main": "lib/firefox_profile.js",
@@ -16,7 +16,13 @@
       "types": "./lib/profile_finder.d.ts",
       "import": "./lib/profile_finder.js",
       "require": "./lib/profile_finder.js"
-    }
+    },
+    "./lib/*": {
+      "types": "./lib/*.d.ts",
+      "import": "./lib/*.js",
+      "require": "./lib/*.js"
+    },
+    "./package.json": "./package.json"
   },
   "directories": {
     "test": "test"
@@ -113,7 +119,7 @@
     "xml2js": "^0.6.2"
   },
   "engines": {
-    "node": ">=22"
+    "node": "^22.22.2 || ^24.15.0 || >=26"
   },
   "allowScripts": {
     "geckodriver@8.0.0": true

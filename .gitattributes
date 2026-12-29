@@ -1,0 +1,4 @@
+lib/**/*.d.ts linguist-generated=true
+lib/**/*.js linguist-generated=true
+lib/**/*.js.map linguist-generated=true
+lib/**/*.d.ts.map linguist-generated=true
