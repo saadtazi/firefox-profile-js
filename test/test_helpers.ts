@@ -1,5 +1,3 @@
-import path from "node:path";
-
 export const dest = new URL("dest-dir", import.meta.url);
 export const brandNewProfile = {
   expectedZip: "UEsFBgAAAAAAAAAAAAAAAAAAAAAAAA==",

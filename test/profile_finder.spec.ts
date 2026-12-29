@@ -57,13 +57,13 @@ describe("profile_finder", () => {
       { platform: "linux", endsWith: /\/.config\/mozilla\/firefox$/ },
       { platform: "win32", endsWith: /\/Mozilla\/Firefox$/ },
     ];
-    tests.forEach((test) => {
+    for (const test of tests) {
       it("should return path to user profile", () => {
         expect(Finder.locateUserDirectory(test.platform)).toMatch(
           test.endsWith,
         );
       });
-    });
+    }
   });
 
   describe("#readProfiles", () => {

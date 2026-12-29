@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import FirefoxProfile from "../lib/firefox_profile.js";
 
@@ -46,9 +45,9 @@ describe("firefox_profile", () => {
       const fp = new FirefoxProfile(path.join(__dirname, "empty-profile"));
       expect(path.basename(fp.profileDir).slice(0, 5)).toBe("copy-");
       expect(fs.statSync(fp.profileDir).isDirectory()).toBe(true);
-      [".parentlock", "lock", "parent.lock"].forEach((lockFile) => {
+      for (const lockFile of [".parentlock", "lock", "parent.lock"]) {
         expect(fs.existsSync(path.join(fp.profileDir, lockFile))).toBe(false);
-      });
+      }
       expect(fs.existsSync(path.join(fp.profileDir, "empty.file"))).toBe(true);
     });
 
@@ -59,9 +58,9 @@ describe("firefox_profile", () => {
       });
       expect(fp.profileDir).toBe(destDir);
       expect(fs.statSync(fp.profileDir).isDirectory()).toBe(true);
-      [".parentlock", "lock", "parent.lock"].forEach((lockFile) => {
+      for (const lockFile of [".parentlock", "lock", "parent.lock"]) {
         expect(fs.existsSync(path.join(fp.profileDir, lockFile))).toBe(false);
-      });
+      }
       expect(fs.existsSync(path.join(fp.profileDir, "empty.file"))).toBe(true);
     });
   });
@@ -72,9 +71,9 @@ describe("firefox_profile", () => {
         path.join(__dirname, "empty-profile"),
       );
       expect(fs.statSync(fp.profileDir).isDirectory()).toBe(true);
-      [".parentlock", "lock", "parent.lock"].forEach((lockFile) => {
+      for (const lockFile of [".parentlock", "lock", "parent.lock"]) {
         expect(fs.existsSync(path.join(fp.profileDir, lockFile))).toBe(false);
-      });
+      }
       expect(fs.existsSync(path.join(fp.profileDir, "empty.file"))).toBe(true);
       await fp.deleteDir();
     });
@@ -110,9 +109,9 @@ describe("firefox_profile", () => {
         name: "default",
       });
       expect(fs.statSync(fp.profileDir).isDirectory()).toBe(true);
-      [".parentlock", "lock", "parent.lock"].forEach((lockFile) => {
+      for (const lockFile of [".parentlock", "lock", "parent.lock"]) {
         expect(fs.existsSync(path.join(fp.profileDir, lockFile))).toBe(false);
-      });
+      }
       expect(fs.existsSync(path.join(fp.profileDir, "empty.file"))).toBe(true);
       await fp.deleteDir();
     });
@@ -195,13 +194,13 @@ describe("firefox_profile", () => {
   });
 
   describe("#_addonDetails", () => {
-    const getAddonDetails = (p: string) => fp._addonDetails(p);
+    const _getAddonDetails = (p: string) => fp._addonDetails(p);
 
     it("should correctly retrieve addon details", async () => {
       const extDetails: any = await new Promise((resolve) =>
         fp._addonDetails(
           path.join(__dirname, "extensions/test.no-namespace-template.xpi"),
-          (err: any, d: any) => resolve(d),
+          (_err: any, d: any) => resolve(d),
         ),
       );
       expect(extDetails.id).toBe("no-namespace@test.test");

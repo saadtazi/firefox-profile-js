@@ -25,12 +25,12 @@ examples/                  # Usage examples
 
 ## Build, test and lint commands
 
-| Command | Purpose |
-|---------|---------|
-| `npm run build` | Compile TypeScript source files to ESM JS & `.d.ts` in `lib/` (includes `npm run lint`) |
-| `npm run lint` | Run Biome linting checks |
-| `npm run format` | Auto-format with Biome |
-| `npm test` | Run full test suite (Vitest) |
+| Command          | Purpose                                                                                 |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| `npm run build`  | Compile TypeScript source files to ESM JS & `.d.ts` in `lib/` (includes `npm run lint`) |
+| `npm run lint`   | Run Biome linting checks                                                                |
+| `npm run format` | Auto-format with Biome                                                                  |
+| `npm test`       | Run full test suite (Vitest)                                                            |
 
 The test suite is configured via `vitest.config.mjs`. **Do not add a `setupFiles` entry or mutate globals from setup files** — each spec file manages its own `beforeEach`/`afterEach` lifecycle directly.
 
@@ -73,11 +73,11 @@ When adding new features, prefer the callback style to match existing code. If y
 
 ## Dependency notes
 
-| Category | Packages |
-|----------|----------|
-| Runtime | `fs-extra`, `adm-zip`, `minimist`, `archiver`, `xml2js` |
-| Dev / Test | `vitest` |
-| Tooling | `apidox` (docs) |
+| Category   | Packages                                                |
+| ---------- | ------------------------------------------------------- |
+| Runtime    | `fs-extra`, `adm-zip`, `minimist`, `archiver`, `xml2js` |
+| Dev / Test | `vitest`                                                |
+| Tooling    | `apidox` (docs)                                         |
 
 Keep the runtime dependency surface minimal. This repo has seen a deliberate dep-stripping effort (see changelog v4.2.0).
 

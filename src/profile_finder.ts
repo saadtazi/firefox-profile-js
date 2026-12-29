@@ -83,13 +83,12 @@ export class ProfileFinder {
           cb(err);
           return;
         }
-        Object.entries(ini.parse(data)).forEach(
-          ([key, value]: [string, any]) => {
-            if (typeof key === "string" && key.match(/^Profile/)) {
-              this.profiles.push(value);
-            }
-          },
-        );
+        const parsed = ini.parse(data);
+        for (const [key, value] of Object.entries(parsed)) {
+          if (typeof key === "string" && key.match(/^Profile/)) {
+            this.profiles.push(value);
+          }
+        }
         this.hasReadProfiles = true;
         cb(null, this.profiles);
       },

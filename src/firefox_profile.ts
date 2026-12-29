@@ -112,7 +112,7 @@ const config = {
 };
 
 function isValidAOMAddonId(s: string): boolean {
-  return /^(\{[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\}|[a-z0-9-\._]*\@[a-z0-9-\._]+)$/i.test(
+  return /^(\{[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\}|[a-z0-9-._]*@[a-z0-9-._]+)$/i.test(
     s || "",
   );
 }
@@ -202,7 +202,7 @@ export class FirefoxProfile {
     } else {
       const tmpDir =
         opts.destinationDirectory || this._createTempFolder("copy-");
-      fs.copySync(opts.profileDirectory!, tmpDir, {
+      fs.copySync(opts.profileDirectory as string, tmpDir, {
         clobber: true,
         filter: isNotLockFile,
       });
@@ -252,7 +252,7 @@ export class FirefoxProfile {
       destinationDirectory: opts.destinationDirectory,
     });
     await new Promise<void>((resolve, reject) => {
-      profile._copy(opts.profileDirectory!, (err) =>
+      profile._copy(opts.profileDirectory as string, (err) =>
         err ? reject(err) : resolve(),
       );
     });
@@ -291,7 +291,7 @@ export class FirefoxProfile {
   static async _copyFromUserProfileAsync(
     opts: CopyFromUserProfileOptions,
   ): Promise<FirefoxProfile> {
-    if (!opts || !opts.name) {
+    if (!opts?.name) {
       throw new Error(
         "firefoxProfile: .copyFromUserProfile() requires a name options",
       );
@@ -433,7 +433,7 @@ export class FirefoxProfile {
   async _addExtensionAsync(extension: string): Promise<AddonDetails> {
     return new Promise((resolve, reject) => {
       this._installExtension(extension, (err, details) =>
-        err ? reject(err) : resolve(details!),
+        err ? reject(err) : resolve(details as AddonDetails),
       );
     });
   }
@@ -630,7 +630,7 @@ export class FirefoxProfile {
    * @param proxy a proxy hash, mandatory key `proxyType`
    */
   setProxy(proxy: ProxySettings): void {
-    if (!proxy || !proxy.proxyType) {
+    if (!proxy?.proxyType) {
       throw new Error("firefoxProfile: not a valid proxy type");
     }
     this.setPreference("network.proxy.type", ffValues[proxy.proxyType]);
@@ -655,30 +655,31 @@ export class FirefoxProfile {
 
   _writeUserPrefs(userPrefs: Record<string, any>): void {
     let content = "";
-    Object.keys(userPrefs).forEach((val) => {
+    for (const val of Object.keys(userPrefs)) {
       content = `${content}user_pref("${val}", ${userPrefs[val]});\n`;
-    });
+    }
     fs.writeFileSync(this.userPrefs, content);
   }
 
   _readExistingUserjs(): void {
     const regExp = /user_pref\(['"](.*)["'],\s*(.*)\)/;
     const contentLines = fs.readFileSync(this.userPrefs, "utf8").split("\n");
-    contentLines.forEach((line) => {
+    for (const line of contentLines) {
       const found = line.match(regExp);
       if (found) {
         this.defaultPreferences[found[1]] = found[2];
       }
-    });
+    }
   }
 
   _installExtension(
-    addon: string,
+    addonPath: string,
     cb: (err: Error | null, addonDetails?: AddonDetails) => void,
   ): void {
     let tmpDir: string | null = null;
     let xpiFile: string | null = null;
     const self = this;
+    let addon = addonPath;
 
     if (addon.slice(-4) === ".xpi") {
       tmpDir = this._createTempFolder(addon.split(path.sep).pop());
@@ -739,20 +740,18 @@ export class FirefoxProfile {
 
     function getNamespaceId(doc: any, url: string): string | null {
       const namespaces = doc[Object.keys(doc)[0]].$;
-      let pref: string | null = null;
-      Object.keys(namespaces).forEach((prefix) => {
+      for (const prefix of Object.keys(namespaces)) {
         if (namespaces[prefix] === url) {
-          pref = prefix.replace("xmlns:", "");
-          return false;
+          return prefix.replace("xmlns:", "");
         }
-      });
-      return pref;
+      }
+      return null;
     }
 
     let doc: Buffer;
     try {
       doc = fs.readFileSync(path.join(addonPath, "install.rdf"));
-    } catch (e) {
+    } catch (_e) {
       try {
         let webExtManifest = JSON.parse(
           fs.readFileSync(path.join(addonPath, "manifest.json"), "utf8"),
@@ -770,23 +769,23 @@ export class FirefoxProfile {
         details.version = webExtManifest.version;
         cb?.(null, details);
         return;
-      } catch (e2) {
+      } catch (_e2) {
         let manifest: any;
         try {
           manifest = JSON.parse(
             fs.readFileSync(path.join(addonPath, "package.json"), "utf8"),
           );
-        } catch (e3) {
+        } catch (_e3) {
           manifest = {};
         }
 
         details.unpack = false;
         details.isNative = true;
-        Object.keys(details).forEach((prop) => {
+        for (const prop of Object.keys(details)) {
           if (manifest[prop] !== undefined) {
             (details as any)[prop] = manifest[prop];
           }
-        });
+        }
 
         cb?.(null, details);
         return;
@@ -813,22 +812,22 @@ export class FirefoxProfile {
         description = description[0];
       }
       if (description?.$) {
-        Object.keys(description.$).forEach((attr) => {
+        for (const attr of Object.keys(description.$)) {
           const cleanAttr = attr.replace(`${em || ""}:`, "");
           if ((details as any)[cleanAttr] !== undefined) {
             (details as any)[cleanAttr] = description.$[attr];
           }
-        });
+        }
       }
       if (description) {
-        Object.keys(description).forEach((attr) => {
+        for (const attr of Object.keys(description)) {
           const cleanAttr = attr.replace(`${em || ""}:`, "");
           if ((details as any)[cleanAttr] !== undefined && attr !== "$") {
             (details as any)[cleanAttr] = this._sanitizePref(
               description[attr][0],
             );
           }
-        });
+        }
       }
 
       cb?.(null, details);

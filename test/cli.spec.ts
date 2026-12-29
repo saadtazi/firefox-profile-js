@@ -28,12 +28,12 @@ afterEach(() => {
 
 describe("firefox profile command line interface (CLI)", () => {
   describe("when called with -h or --help", () => {
-    ["-h", "--help"].forEach((flag) => {
+    for (const flag of ["-h", "--help"]) {
       it(`should display the usage help message with ${flag}`, async () => {
         const { stdout } = await execAsync(`./lib/cli.js ${flag}`);
         expect(stdout.substr(0, 6)).toBe("usage:");
       });
-    });
+    }
   });
 
   describe("when called with -o or --output flag", () => {
