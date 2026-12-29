@@ -1,10 +1,14 @@
-'use strict';
+import { describe, it, expect, beforeEach, afterEach, beforeAll, vi } from 'vitest';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { promisify } from 'util';
+import Finder from '../lib/profile_finder.js';
 
-var path = require('path'),
-  Finder = require('../lib/profile_finder'),
-  finder,
-  locateDirSpy,
-  readProfilesSpy;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+let finder;
+let locateDirSpy;
+let readProfilesSpy;
 
 describe('profile_finder', function () {
   afterEach(function () {
@@ -37,7 +41,7 @@ describe('profile_finder', function () {
       }
     });
 
-    var tests = [
+    const tests = [
       {
         platform: 'darwin',
         endsWith: /\/Library\/Application Support\/Firefox$/,
@@ -56,13 +60,8 @@ describe('profile_finder', function () {
 
   describe('#readProfiles', function () {
     it('should return only profiles from profiles.ini', async function () {
-      var profiles = await new Promise(function (resolve, reject) {
-        finder = new Finder(__dirname);
-        finder.readProfiles(function (err, profiles) {
-          if (err) reject(err);
-          else resolve(profiles);
-        });
-      });
+      finder = new Finder(__dirname);
+      const profiles = await promisify(finder.readProfiles.bind(finder))();
       expect(profiles).toHaveLength(3);
       expect(profiles[0]).toEqual({
         Name: 'default',
@@ -80,29 +79,22 @@ describe('profile_finder', function () {
 
     it('should call readProfiles if it was not called before', async function () {
       finder = new Finder(__dirname);
-      await new Promise(function (resolve) {
-        finder.getPath('default', function () { resolve(); });
-      });
+      await promisify(finder.getPath.bind(finder))('default');
       expect(readProfilesSpy).toHaveBeenCalledTimes(1);
     });
 
     it('should not call readProfiles if it was not called before', async function () {
       finder = new Finder(__dirname);
-      await new Promise(function (resolve) {
-        finder.readProfiles(function () { resolve(); });
-      });
-      var callCountAfterFirstRead = readProfilesSpy.mock.calls.length;
-      // no callback needed
-      var dftProfile = finder.getPath('default');
+      await promisify(finder.readProfiles.bind(finder))();
+      const callCountAfterFirstRead = readProfilesSpy.mock.calls.length;
+      
+      const dftProfile = finder.getPath('default');
       expect(readProfilesSpy.mock.calls.length).toBe(
         callCountAfterFirstRead
       );
       expect(dftProfile).toEqual(path.join(__dirname, 'empty-profile'));
 
-      // but you can for consistency...
-      await new Promise(function (resolve) {
-        finder.getPath('default', function () { resolve(); });
-      });
+      await promisify(finder.getPath.bind(finder))('default');
       expect(readProfilesSpy.mock.calls.length).toBe(
         callCountAfterFirstRead
       );
@@ -110,9 +102,7 @@ describe('profile_finder', function () {
 
     it('should return a profile if it exists', async function () {
       finder = new Finder(__dirname);
-      await new Promise(function (resolve) {
-        finder.getPath('default', function () { resolve(); });
-      });
+      await promisify(finder.getPath.bind(finder))('default');
       expect(readProfilesSpy).toHaveBeenCalledTimes(1);
     });
   });

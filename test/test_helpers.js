@@ -1,16 +1,13 @@
-var path = require('path');
+import path from 'path';
 
-module.exports = {
-  dest: path.join(__dirname, 'dest-dir'),
-  brandNewProfile: {
-    expectedZip: 'UEsFBgAAAAAAAAAAAAAAAAAAAAAAAA=='
-  },
-  emptyProfile: {
-    path: path.join(__dirname, 'empty-profile'),
-    zipExerpts: ['EMAAAAAAAAAAAAAAAAKAAAAZ', 'WEMAAAAAAgAAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAA', 'AAAADoAAAAAAA==']
-  },
-  profileWithFirebug: {
-    extensions: [path.join(__dirname, 'extensions/firebug-2.0.6.xpi')]
-
-  }
+export const dest = new URL('dest-dir', import.meta.url);
+export const brandNewProfile = {
+  expectedZip: 'UEsFBgAAAAAAAAAAAAAAAAAAAAAAAA==',
+};
+export const emptyProfile = {
+  path: new URL('empty-profile', import.meta.url),
+  zipExerpts: ['EMAAAAAAAAAAAAAAAAKAAAAZ', 'WEMAAAAAAgAAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAA', 'AAAADoAAAAAAA=='],
+};
+export const profileWithFirebug = {
+  extensions: [new URL('extensions/firebug-2.0.6.xpi', import.meta.url)],
 };

@@ -11,40 +11,36 @@ lib/
   cli.js                # CLI entry point (minimist-based)
   profile_finder.js     # ProfileFinder for locating OS-specific Firefox profiles
 test/
-  firefox_profile.js    # Core tests
-  profile_finder.js     # Finder tests
-  cli.js                # CLI tests
-  require.js            # Global test setup (chai + sinon expectations)
-  before.js             # beforeEach cleanup / tmp-dir fixture
-  test_profiles.js      # Shared test fixture data
-doc/                    # API documentation source (apidox)
-examples/               # Usage examples
-.github/workflows/      # GitHub Actions CI
+  firefox_profile.spec.js  # Core tests (ESM, self-contained lifecycle)
+  profile_finder.spec.js   # Finder tests
+  cli.spec.js              # CLI tests
+  test_helpers.js          # Shared test fixture data (ESM exports)
+doc/                       # API documentation source (apidox)
+examples/                  # Usage examples
+.github/workflows/         # GitHub Actions CI
 ```
 
 ## Build, test and lint commands
 
 | Command | Purpose |
 |---------|---------|
-| `npm test` | Run full test suite (Mocha + mochacov) |
-| `grunt mochacov:coverage` | Generate HTML coverage report (`coverage/coverage.html`) |
-| `grunt docs` | Regenerate API docs in `doc/` |
+| `npm test` | Run full test suite (Vitest) |
 
-The test harness is configured via `test/require.js` (global chai/sinon setup) and `test/before.js` (shared `beforeEach` fixture). **Always leave these files' structure intact when refactoring tests.**
+The test suite is configured via `vitest.config.mjs`. **Do not add a `setupFiles` entry or mutate globals from setup files** — each spec file manages its own `beforeEach`/`afterEach` lifecycle directly.
 
 ## Coding conventions
 
-- **Strict mode**: Every file starts with `'use strict';`.
+- **Strict mode**: Not required — this repo uses ESM (`import`/`export`) for all source and test files.
 - **Quotes**: Single quotes for strings and object keys.
 - **Indentation**: 2 spaces, no tabs.
 - **Semicolons**: Always present (standard JS style).
 - **Naming**: `camelCase` for variables/functions, `PascalCase` for classes/constructors.
-- **Comparison**: `===` / `!==` only (eqeqeq enforced).
-- **Loop style**: `for-in` loops require `hasOwnProperty` checks (jshint `forin: false`).
-- **Blocks**: Curly braces required for every block/scope (`curly: true`).
-- **Modules**: CommonJS `require()` / `module.exports` only. No ESM.
+- **Comparison**: `===` / `!==` only.
+- **Loop style**: `for-in` loops require `hasOwnProperty` checks.
+- **Blocks**: Curly braces required for every block/scope.
+- **Modules**: ESM `import`/`export`. Use `.mjs` or `.js` with top-level `import` — no CommonJS `require()` / `module.exports`.
 
-These are enforced by `.jshintrc` and `.prettierrc`. Before committing, prefer running `npx jshint .` to catch style issues early.
+Before committing, run `npx jshint .` to catch style issues early (lints `lib/` and `test/`; the library itself still uses CJS-style `require` internally for compatibility).
 
 ## API patterns (historical note)
 
@@ -59,10 +55,11 @@ When adding new features, prefer the callback style to match existing code. If y
 
 ## Test conventions
 
-- Tests use **Mocha** + **Chai** (expect style) + **Sinon** (spies/stubs/mocks).
-- Chai plugins are loaded globally: `sinon-chai`, `chai-fs`, `chai-as-promised`.
-- Test fixtures live in `test/test_profiles.js` and the `test/dest-dir` / `test/empty-profile` directories.
-- Tests expect a clean `test/dest-dir` before each spec (see `test/before.js`).
+- Tests use **Vitest** (the runner and assertion library are built-in).
+- All spec files (`*.spec.js`) are ESM modules — use `import { describe, it, expect } from 'vitest'`.
+- Each spec file is self-contained: it imports what it needs and manages its own `beforeEach`/`afterEach` lifecycle. **Never mutate globals or share mutable state between tests.**
+- Shared test fixtures live in `test/test_helpers.js` (exported as named bindings).
+- Tests expect a clean `test/dest-dir` before each spec — each spec file handles this cleanup inline.
 
 ## CI
 
@@ -73,8 +70,8 @@ When adding new features, prefer the callback style to match existing code. If y
 | Category | Packages |
 |----------|----------|
 | Runtime | `fs-extra`, `adm-zip`, `minimist`, `archiver`, `xml2js` |
-| Dev / Test | `grunt`, `mocha`, `chai`, `sinon`, `wd` |
-| Tooling | `mochacov`, `apidox` (docs) |
+| Dev / Test | `vitest` |
+| Tooling | `apidox` (docs) |
 
 Keep the runtime dependency surface minimal. This repo has seen a deliberate dep-stripping effort (see changelog v4.2.0).
 

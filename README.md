@@ -172,15 +172,11 @@ Requires [apidox](https://github.com/codeactual/apidox) - listed in devDependenc
 
 ## Tests
 
-    mocha
-    # or
-    grunt mochacov:unit
+```sh
+npm test
+```
 
-## Coverage
-
-    grunt mochacov:coverage
-
-Generates doc/coverage.html
+Runs the full test suite with [Vitest](https://vitest.dev/).
 
 ## TODO
 

@@ -1,29 +1,42 @@
-'use strict';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { promisify } from 'util';
+import FirefoxProfile from '../lib/firefox_profile.js';
 
-var path = require('path'),
-  FirefoxProfile = require('../lib/firefox_profile'),
-  fs = require('fs');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const destDir = path.join(__dirname, 'dest-dir');
+const brandNewProfileExpectedZip = 'UEsFBgAAAAAAAAAAAAAAAAAAAAAAAA==';
+
+const copy = promisify(FirefoxProfile.copy);
+const copyFromUserProfile = promisify(FirefoxProfile.copyFromUserProfile);
+
+beforeEach(() => {
+  if (fs.existsSync(destDir)) {
+    fs.rmSync(destDir, { recursive: true });
+  }
+  fs.mkdirSync(destDir, { recursive: true });
+});
+
+afterEach(() => {
+  try {
+    fs.rmSync(destDir, { recursive: true, force: true });
+  } catch {
+    // ignore cleanup failures
+  }
+});
 
 describe('firefox_profile', function () {
-  var fp;
+  let fp;
+
   beforeEach(function () {
-    // default basic profile
     fp = new FirefoxProfile({});
   });
 
   afterEach(async function () {
-    // will remove the onexit() calls (that deletes the dir folder)
-    // prevents warning:
-    //   possible EventEmitter memory leak detected.
-    //   X listeners added. Use emitter.setMaxListeners() to increase limit.
     if (fp && fp.deleteDir) {
-      var done = false;
-      fp.deleteDir(function () {
-        done = true;
-      });
-      await vi.waitFor(function () {
-        expect(done).toBe(true);
-      });
+      await promisify(fp.deleteDir.bind(fp))();
     }
   });
 
@@ -32,24 +45,24 @@ describe('firefox_profile', function () {
       expect(fs.statSync(fp.profileDir).isDirectory()).toBe(true);
     });
 
-    it('with string parameter, lock files should not be copied over', async function () {
-      var fp = new FirefoxProfile(testProfiles.emptyProfile.path);
+    it('with string parameter, lock files should not be copied over', function () {
+      const fp = new FirefoxProfile(path.join(__dirname, 'empty-profile'));
       expect(path.basename(fp.profileDir).slice(0, 5)).toBe('copy-');
       expect(fs.statSync(fp.profileDir).isDirectory()).toBe(true);
-      ['.parentlock', 'lock', 'parent.lock'].forEach(function (lockFile) {
+      ['.parentlock', 'lock', 'parent.lock'].forEach((lockFile) => {
         expect(fs.existsSync(path.join(fp.profileDir, lockFile))).toBe(false);
       });
       expect(fs.existsSync(path.join(fp.profileDir, 'empty.file'))).toBe(true);
     });
 
-    it('should copy the profile into destinationDirectory if specified', async function () {
-      var fp = new FirefoxProfile({
-        profileDirectory: testProfiles.emptyProfile.path,
-        destinationDirectory: testProfiles.dest,
+    it('should copy the profile into destinationDirectory if specified', function () {
+      const fp = new FirefoxProfile({
+        profileDirectory: path.join(__dirname, 'empty-profile'),
+        destinationDirectory: destDir,
       });
-      expect(fp.profileDir).toBe(testProfiles.dest);
+      expect(fp.profileDir).toBe(destDir);
       expect(fs.statSync(fp.profileDir).isDirectory()).toBe(true);
-      ['.parentlock', 'lock', 'parent.lock'].forEach(function (lockFile) {
+      ['.parentlock', 'lock', 'parent.lock'].forEach((lockFile) => {
         expect(fs.existsSync(path.join(fp.profileDir, lockFile))).toBe(false);
       });
       expect(fs.existsSync(path.join(fp.profileDir, 'empty.file'))).toBe(true);
@@ -58,124 +71,61 @@ describe('firefox_profile', function () {
 
   describe('#Firefox.copy', function () {
     it('lock files should not be copied over', async function () {
-      var fp;
-      FirefoxProfile.copy(testProfiles.emptyProfile.path, function (err, res) {
-        expect(err).toBeFalsy();
-        fp = res;
-      });
-      await vi.waitFor(function () {
-        expect(fp).toBeDefined();
-      });
+      const fp = await copy(path.join(__dirname, 'empty-profile'));
       expect(fs.statSync(fp.profileDir).isDirectory()).toBe(true);
-      ['.parentlock', 'lock', 'parent.lock'].forEach(function (lockFile) {
+      ['.parentlock', 'lock', 'parent.lock'].forEach((lockFile) => {
         expect(fs.existsSync(path.join(fp.profileDir, lockFile))).toBe(false);
       });
-      expect(
-        fs.existsSync(path.join(fp.profileDir, 'empty.file'))
-      ).toBe(true);
+      expect(fs.existsSync(path.join(fp.profileDir, 'empty.file'))).toBe(true);
     });
 
     it('should return an error if no profileDirectory is provided', async function () {
-      var err;
-      FirefoxProfile.copy({ noProfileDirectory: true }, function (e) {
-        err = e;
-      });
-      await vi.waitFor(function () {
-        expect(err).toBeInstanceOf(Error);
-      });
+      await expect(copy({ noProfileDirectory: true })).rejects.toBeInstanceOf(Error);
     });
 
     it('should copy the profile into destinationDirectory if specified', async function () {
-      var fp;
-      FirefoxProfile.copy(
-        {
-          profileDirectory: testProfiles.emptyProfile.path,
-          destinationDirectory: testProfiles.dest,
-        },
-        function (err, res) {
-          expect(err).toBeFalsy();
-          fp = res;
-        }
-      );
-      await vi.waitFor(function () {
-        expect(fp).toBeDefined();
+      const fp = await copy({
+        profileDirectory: path.join(__dirname, 'empty-profile'),
+        destinationDirectory: destDir,
       });
-      expect(fp.profileDir).toBe(testProfiles.dest);
+      expect(fp.profileDir).toBe(destDir);
       expect(fs.statSync(fp.profileDir).isDirectory()).toBe(true);
-      ['.parentlock', 'lock', 'parent.lock'].forEach(function (lockFile) {
-        expect(
-          fs.existsSync(path.join(fp.profileDir, lockFile))
-        ).toBe(false);
+      ['.parentlock', 'lock', 'parent.lock'].forEach((lockFile) => {
+        expect(fs.existsSync(path.join(fp.profileDir, lockFile))).toBe(false);
       });
-      expect(fs.existsSync(path.join(fp.profileDir, 'empty.file'))).toBe(
-        true
-      );
+      expect(fs.existsSync(path.join(fp.profileDir, 'empty.file'))).toBe(true);
     });
   });
 
   describe('#Firefox.copyFromUserProfile', function () {
     it('lock files should not be copied over', async function () {
-      var fp;
-      FirefoxProfile.copyFromUserProfile(
-        {
-          userProfilePath: __dirname,
-          name: 'default',
-        },
-        function (err, res) {
-          expect(err).toBeFalsy();
-          fp = res;
-        }
-      );
-      await vi.waitFor(function () {
-        expect(fp).toBeDefined();
+      const fp = await copyFromUserProfile({
+        userProfilePath: __dirname,
+        name: 'default',
       });
       expect(fs.statSync(fp.profileDir).isDirectory()).toBe(true);
-      ['.parentlock', 'lock', 'parent.lock'].forEach(function (lockFile) {
-        expect(
-          fs.existsSync(path.join(fp.profileDir, lockFile))
-        ).toBe(false);
+      ['.parentlock', 'lock', 'parent.lock'].forEach((lockFile) => {
+        expect(fs.existsSync(path.join(fp.profileDir, lockFile))).toBe(false);
       });
-      expect(fs.existsSync(path.join(fp.profileDir, 'empty.file'))).toBe(
-        true
-      );
+      expect(fs.existsSync(path.join(fp.profileDir, 'empty.file'))).toBe(true);
     });
 
     it('should return an error if no name is provided', async function () {
-      var err;
-      FirefoxProfile.copyFromUserProfile({ noName: true }, function (e) {
-        err = e;
-      });
-      await vi.waitFor(function () {
-        expect(err).toBeInstanceOf(Error);
-      });
+      await expect(copyFromUserProfile({ noName: true })).rejects.toBeInstanceOf(Error);
     });
 
     it('should copy the profile into destinationDirectory if specified', async function () {
-      var fp;
-      FirefoxProfile.copyFromUserProfile(
-        {
-          userProfilePath: __dirname,
-          name: 'default',
-          destinationDirectory: testProfiles.dest,
-        },
-        function (err, res) {
-          expect(err).toBeFalsy();
-          fp = res;
-        }
-      );
-      await vi.waitFor(function () {
-        expect(fp).toBeDefined();
+      const fp = await copyFromUserProfile({
+        userProfilePath: __dirname,
+        name: 'default',
+        destinationDirectory: destDir,
       });
-      expect(fp.profileDir).toBe(testProfiles.dest);
+      expect(fp.profileDir).toBe(destDir);
       expect(fs.statSync(fp.profileDir).isDirectory()).toBe(true);
-      ['.parentlock', 'lock', 'parent.lock'].forEach(function (lockFile) {
-        expect(
-          fs.existsSync(path.join(fp.profileDir, lockFile))
-        ).toBe(false);
+      ['.parentlock', 'lock', 'parent.lock'].forEach((lockFile) => {
+        expect(fs.existsSync(path.join(fp.profileDir, lockFile))).toBe(false);
       });
-      expect(fs.existsSync(path.join(fp.profileDir, 'empty.file'))).toBe(
-        true
-      );
+      expect(fs.existsSync(path.join(fp.profileDir, 'empty.file'))).toBe(true);
     });
   });
 
@@ -213,8 +163,8 @@ describe('firefox_profile', function () {
   });
 
   describe('#setProxy', function () {
-    it('should throw an expection if no proxyType is specified', function () {
-      expect(function () {
+    it('should throw an exception if no proxyType is specified', function () {
+      expect(() => {
         fp.setProxy({ httpProxy: 'http-proxy-server:8080' });
       }).toThrow(Error);
     });
@@ -282,13 +232,14 @@ describe('firefox_profile', function () {
 
   describe('#updatePreferences', function () {
     // compat node 0.8 & 0.10
-    var encoding =
+    const encoding =
       process.version.indexOf('v0.8.') === 0 ? 'utf8' : { encoding: 'utf8' };
+
     describe('should correctly output a string value in user.js', function () {
       it('without new line characters', function () {
         fp.setPreference('test.string.value', 'test string value');
         fp.updatePreferences();
-        var userPrefsContent = fs.readFileSync(fp.userPrefs, encoding);
+        const userPrefsContent = fs.readFileSync(fp.userPrefs, encoding);
         expect(userPrefsContent).toContain(
           'user_pref("test.string.value", "test string value");\n'
         );
@@ -297,17 +248,18 @@ describe('firefox_profile', function () {
       it('with new line characters', function () {
         fp.setPreference('test.string.value', 'test string\nvalue');
         fp.updatePreferences();
-        var userPrefsContent = fs.readFileSync(fp.userPrefs, encoding);
+        const userPrefsContent = fs.readFileSync(fp.userPrefs, encoding);
         expect(userPrefsContent).toContain(
           'user_pref("test.string.value", "test string\\nvalue");\n'
         );
       });
     });
+
     it('should correctly output a boolean value in user.js', function () {
       fp.setPreference('test.true.boolean', true);
       fp.setPreference('test.false.boolean', false);
       fp.updatePreferences();
-      var userPrefsContent = fs.readFileSync(fp.userPrefs, encoding);
+      const userPrefsContent = fs.readFileSync(fp.userPrefs, encoding);
       expect(userPrefsContent).toContain(
         'user_pref("test.true.boolean", true);\n'
       );
@@ -318,62 +270,37 @@ describe('firefox_profile', function () {
   });
 
   describe('#encoded', function () {
-    var spy;
+    let spy;
+
     beforeEach(function () {
       spy = vi.spyOn(fp, 'updatePreferences');
     });
     afterEach(function () {
       spy.mockRestore();
     });
+
     it('should work with a brand new profile', async function () {
-      var zippedProfileString;
-      fp.encoded(function (err, res) {
-        expect(err).toBeFalsy();
-        zippedProfileString = res;
-      });
-      await vi.waitFor(function () {
-        expect(zippedProfileString).toBeDefined();
-      });
-      expect(zippedProfileString).toEqual(
-        testProfiles.brandNewProfile.expectedZip
-      );
+      const zippedProfileString = await promisify(fp.encoded.bind(fp))();
+      expect(zippedProfileString).toEqual(brandNewProfileExpectedZip);
     });
 
     it('should call updatePreferences if preferences were modified', async function () {
-      var done = false;
-      fp.encoded(function (err) {
-        expect(err).toBeFalsy();
-        done = true;
-      });
-      await vi.waitFor(function () {
-        expect(done).toBe(true);
-      });
+      await promisify(fp.encoded.bind(fp))();
       expect(spy).not.toHaveBeenCalled();
+
       fp.setPreference('test.string.value', 'test string\nvalue');
-      done = false;
-      fp.encoded(function (err) {
-        expect(err).toBeFalsy();
-        done = true;
-      });
-      await vi.waitFor(function () {
-        expect(done).toBe(true);
-      });
+      await promisify(fp.encoded.bind(fp))();
       expect(spy).toHaveBeenCalled();
     });
   });
 
-  describe('#__addonDetails', function () {
+  describe('#_addonDetails', function () {
+    const getAddonDetails = (path) => new Promise((resolve) => fp._addonDetails(path, resolve));
+
     it('should correctly retrieve addon details from rdf that does not use namespace', async function () {
-      var extDetails;
-      fp._addonDetails(
-        path.join(__dirname, 'extensions/test.no-namespace-template.xpi'),
-        function (details) {
-          extDetails = details;
-        }
+      const extDetails = await getAddonDetails(
+        path.join(__dirname, 'extensions/test.no-namespace-template.xpi')
       );
-      await vi.waitFor(function () {
-        expect(extDetails).toBeDefined();
-      });
       expect(extDetails.id).toBe('no-namespace@test.test');
       expect(extDetails.name).toBe('test-extension without namespace');
       expect(extDetails.unpack).toBe(true);
@@ -382,16 +309,9 @@ describe('firefox_profile', function () {
     });
 
     it('should correctly retrieve addon details from rdf that uses namespace', async function () {
-      var extDetails;
-      fp._addonDetails(
-        path.join(__dirname, 'extensions/test.template.xpi'),
-        function (details) {
-          extDetails = details;
-        }
+      const extDetails = await getAddonDetails(
+        path.join(__dirname, 'extensions/test.template.xpi')
       );
-      await vi.waitFor(function () {
-        expect(extDetails).toBeDefined();
-      });
       expect(extDetails.id).toBe('with-namespace@test.test');
       expect(extDetails.name).toBe('test-extension with namespace');
       expect(extDetails.unpack).toBe(false);
@@ -400,16 +320,9 @@ describe('firefox_profile', function () {
     });
 
     it('should correctly retrieve addon details from addon that does not use install.rdf', async function () {
-      var extDetails;
-      fp._addonDetails(
-        path.join(__dirname, 'extensions/test.jetpack-template.xpi'),
-        function (details) {
-          extDetails = details;
-        }
+      const extDetails = await getAddonDetails(
+        path.join(__dirname, 'extensions/test.jetpack-template.xpi')
       );
-      await vi.waitFor(function () {
-        expect(extDetails).toBeDefined();
-      });
       expect(extDetails.id).toBe('jetpack-addon@test.test');
       expect(extDetails.name).toBe('Jetpack-addon-test');
       expect(extDetails.unpack).toBe(false);
@@ -427,159 +340,95 @@ describe('firefox_profile', function () {
 
   describe('#addExtension', function () {
     it('should unzip extensions in profile folder', async function () {
-      var done = false;
-      fp.addExtension(
-        path.join(__dirname, 'extensions/png-extension.xpi'),
-        function (err) {
-          expect(err).toBeFalsy();
-          done = true;
-        }
+      await promisify(fp.addExtension.bind(fp))(
+        path.join(__dirname, 'extensions/png-extension.xpi')
       );
-      await vi.waitFor(function () {
-        expect(done).toBe(true);
-      });
-      var exensionDir = path.join(
+      const extensionDir = path.join(
         fp.profileDir,
         'extensions',
         'id@test.test'
       );
-      expect(fs.statSync(exensionDir).isDirectory()).toBe(true);
-      expect(fs.statSync(path.join(exensionDir, 'install.rdf')).isFile()).toBe(
+      expect(fs.statSync(extensionDir).isDirectory()).toBe(true);
+      expect(fs.statSync(path.join(extensionDir, 'install.rdf')).isFile()).toBe(
         true
       );
       expect(
         fs
-          .statSync(path.join(exensionDir, 'breakpointConditionEditor.png'))
+          .statSync(path.join(extensionDir, 'breakpointConditionEditor.png'))
           .isFile()
       ).toBe(true);
     });
 
     it('should unzip extensions in profile folder for jetpack addons', async function () {
-      var done = false;
-      fp.addExtension(
-        path.join(__dirname, 'extensions/jetpack-extension.xpi'),
-        function (err) {
-          expect(err).toBeFalsy();
-          done = true;
-        }
+      await promisify(fp.addExtension.bind(fp))(
+        path.join(__dirname, 'extensions/jetpack-extension.xpi')
       );
-      await vi.waitFor(function () {
-        expect(done).toBe(true);
-      });
-      var exensionDir = path.join(
+      const extensionDir = path.join(
         fp.profileDir,
         'extensions',
         'jetpack-addon@test.test.xpi'
       );
-      expect(fs.statSync(exensionDir).isDirectory()).toBe(false);
+      expect(fs.statSync(extensionDir).isDirectory()).toBe(false);
     });
 
     it('should not unzip extensions in profile folder when unpack is false', async function () {
-      var done = false;
-      fp.addExtension(
-        path.join(__dirname, 'extensions/packed-extension.xpi'),
-        function (err) {
-          expect(err).toBeFalsy();
-          done = true;
-        }
+      await promisify(fp.addExtension.bind(fp))(
+        path.join(__dirname, 'extensions/packed-extension.xpi')
       );
-      await vi.waitFor(function () {
-        expect(done).toBe(true);
-      });
-      var exensionDir = path.join(
+      const extensionDir = path.join(
         fp.profileDir,
         'extensions',
         'packed-extension@test.test.xpi'
       );
-      expect(fs.statSync(exensionDir).isFile()).toBe(true);
+      expect(fs.statSync(extensionDir).isFile()).toBe(true);
     });
 
     it('should not unzip webextensions in profile folder', async function () {
-      var done = false;
-      fp.addExtension(
-        path.join(__dirname, 'extensions/webextension.xpi'),
-        function (err) {
-          expect(err).toBeFalsy();
-          done = true;
-        }
+      await promisify(fp.addExtension.bind(fp))(
+        path.join(__dirname, 'extensions/webextension.xpi')
       );
-      await vi.waitFor(function () {
-        expect(done).toBe(true);
-      });
-      var exensionDir = path.join(
+      const extensionDir = path.join(
         fp.profileDir,
         'extensions',
         'webextension@test.test.xpi'
       );
-      expect(fs.statSync(exensionDir).isFile()).toBe(true);
+      expect(fs.statSync(extensionDir).isFile()).toBe(true);
     });
 
     it('should return the addon details gathered from install.rdf', async function () {
-      var addonDetails;
-      fp.addExtension(
-        path.join(__dirname, 'extensions/png-extension.xpi'),
-        function (err, res) {
-          expect(err).toBeFalsy();
-          addonDetails = res;
-        }
+      const addonDetails = await promisify(fp.addExtension.bind(fp))(
+        path.join(__dirname, 'extensions/png-extension.xpi')
       );
-      await vi.waitFor(function () {
-        expect(addonDetails).toBeDefined();
-      });
       expect(addonDetails.id).toBe('id@test.test');
       expect(addonDetails.name).toBe('test-extension');
       expect(addonDetails.version).toBe('2.1.0');
     });
 
     it('should return the addon details gathered from package.json', async function () {
-      var addonDetails;
-      fp.addExtension(
-        path.join(__dirname, 'extensions/jetpack-extension.xpi'),
-        function (err, res) {
-          expect(err).toBeFalsy();
-          addonDetails = res;
-        }
+      const addonDetails = await promisify(fp.addExtension.bind(fp))(
+        path.join(__dirname, 'extensions/jetpack-extension.xpi')
       );
-      await vi.waitFor(function () {
-        expect(addonDetails).toBeDefined();
-      });
       expect(addonDetails.id).toBe('jetpack-addon@test.test');
       expect(addonDetails.name).toBe('Jetpack-addon-test');
       expect(addonDetails.version).toBe('0.0.1');
     });
 
     it('should return the addon details gathered from manifest.json', async function () {
-      var addonDetails;
-      fp.addExtension(
-        path.join(__dirname, 'extensions/webextension.xpi'),
-        function (err, res) {
-          expect(err).toBeFalsy();
-          addonDetails = res;
-        }
+      const addonDetails = await promisify(fp.addExtension.bind(fp))(
+        path.join(__dirname, 'extensions/webextension.xpi')
       );
-      await vi.waitFor(function () {
-        expect(addonDetails).toBeDefined();
-      });
       expect(addonDetails.id).toBe('webextension@test.test');
       expect(addonDetails.name).toBe('Test');
       expect(addonDetails.version).toBe('1.0');
     });
 
     it("should read id from manifest.json's browser_specific_settings", async function () {
-      var addonDetails;
-      fp.addExtension(
+      const addonDetails = await promisify(fp.addExtension.bind(fp))(
         path.join(
           __dirname,
           'extensions/webextension.browser_specific_settings.xpi'
-        ),
-        function (err, res) {
-          expect(err).toBeFalsy();
-          addonDetails = res;
-        }
+        )
       );
-      await vi.waitFor(function () {
-        expect(addonDetails).toBeDefined();
-      });
       expect(addonDetails.id).toBe(
         '{4437251b-dbdb-4815-bd00-bd266af3f2b4}'
       );
@@ -646,25 +495,17 @@ describe('firefox_profile', function () {
       expect(fs.existsSync(fp.path())).toBe(true);
       expect(fs.statSync(fp.path()).isDirectory()).toBe(true);
 
-      var done = false;
-      fp.deleteDir(function (err) {
-        expect(err).toBeFalsy();
-        done = true;
-      });
-      await vi.waitFor(function () {
-        expect(done).toBe(true);
-      });
+      await promisify(fp.deleteDir.bind(fp))();
       expect(fs.existsSync(fp.path())).toBe(false);
     });
   });
 
   describe('#_cleanOnExit', function () {
-    it('should delete profile dir', function () {
+    it('should delete profile dir', async function () {
       expect(fs.existsSync(fp.path())).toBe(true);
       expect(fs.statSync(fp.path()).isDirectory()).toBe(true);
 
-      // simulating a process exit...
-      var res = fp._cleanOnExit();
+      fp._cleanOnExit();
       expect(fs.existsSync(fp.path())).toBe(false);
     });
   });
