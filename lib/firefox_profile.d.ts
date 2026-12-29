@@ -1,70 +1,80 @@
-import ProfileFinder = require('./profile_finder');
-
-declare interface ConstructorOptions {
-	profileDirectory?: string;
-	destinationDirectory?: string;
+import ProfileFinder from './profile_finder.js';
+export interface ConstructorOptions {
+    profileDirectory?: string;
+    destinationDirectory?: string;
 }
-
-declare interface CopyFromUserProfileOptions {
-	name: string;
-	userProfilePath?: string;
-	destinationDirectory?: string;
+export interface CopyFromUserProfileOptions {
+    name: string;
+    userProfilePath?: string;
+    destinationDirectory?: string;
 }
-
-declare interface NoProxySettings {
-	proxyType: 'direct';
+export interface NoProxySettings {
+    proxyType: 'direct';
 }
-
-declare interface SystemProxySettings {
-	proxyType: 'system';
+export interface SystemProxySettings {
+    proxyType: 'system';
 }
-
-declare interface AutomaticProxySettings {
-	proxyType: 'pac';
-	autoConfigUrl: string;
+export interface AutomaticProxySettings {
+    proxyType: 'pac';
+    autoconfigUrl: string;
+    autoConfigUrl?: string;
 }
-
-declare interface ManualProxySettings {
-	proxyType: 'manual';
-	ftpProxy?: string;
-	httpProxy?: string;
-	sslProxy?: string;
-	socksProxy?: string;
+export interface ManualProxySettings {
+    proxyType: 'manual';
+    ftpProxy?: string;
+    httpProxy?: string;
+    sslProxy?: string;
+    socksProxy?: string;
+    noProxy?: string;
 }
-
-declare type ProxySettings = NoProxySettings | SystemProxySettings | AutomaticProxySettings | ManualProxySettings;
-
-declare interface AddonDetails {
-	id: string;
-	name: string;
-	version: string;
-	unpack: boolean;
-	isNative: boolean;
+export type ProxySettings = NoProxySettings | SystemProxySettings | AutomaticProxySettings | ManualProxySettings;
+export interface AddonDetails {
+    id: string | null;
+    name: string | null;
+    version: string | null;
+    unpack: boolean;
+    isNative: boolean;
 }
-
-declare class FirefoxProfile {
-	static copy(options: ConstructorOptions | string | null | undefined, cb: (err: Error | null, profile?: FirefoxProfile) => void): void;
-	static copyFromUserProfile(options: CopyFromUserProfileOptions, cb: (err: Error | null, profile?: FirefoxProfile) => void): void;
-	static Finder: typeof ProfileFinder;
-	constructor(options?: ConstructorOptions | string);
-	defaultPreferences: any;
-	deleteDir(cb: () => void): void;
-	shouldDeleteOnExit(shouldDelete: boolean): void;
-	willDeleteOnExit(): boolean;
-	setPreference(key: string, value: boolean | string | number): void;
-	addExtension(path: string, cb: (err: Error | null, addonDetails?: AddonDetails) => void): void;
-	addExtensions(paths: string[], cb: (err?: Error) => void): void;
-	updatePreferences(): void;
-	path(): string;
-	canAcceptUntrustedCerts(): boolean;
-	setAcceptUntrustedCerts(acceptUntrusted: boolean): void;
-	canAssumeUntrustedCertIssuer(): boolean;
-	setAssumeUntrustedCertIssuer(assumeUntrusted: boolean): void;
-	nativeEventsEnabled(): boolean;
-	setNativeEventsEnabled(enabled: boolean): void;
-	encoded(cb: (err: any, encodedProfile: string) => void): void;
-	encode(cb: (err: any, encodedProfile: string) => void): void;
-	setProxy(proxySettings: ProxySettings): void;
+export declare class FirefoxProfile {
+    profileDir: string;
+    defaultPreferences: Record<string, any>;
+    _deleteOnExit: boolean;
+    _deleteZippedProfile: boolean;
+    _preferencesModified: boolean;
+    extensionsDir: string;
+    userPrefs: string;
+    onExit: () => void;
+    onSigInt: () => void;
+    static Finder: typeof ProfileFinder;
+    constructor(options?: ConstructorOptions | string | null);
+    _copy(profileDirectory: string, cb?: (err: Error | null) => void): void;
+    static copy(options: ConstructorOptions | string | null | undefined, cb: (err: Error | null, profile?: FirefoxProfile) => void): void;
+    static copyFromUserProfile(opts: CopyFromUserProfileOptions, cb: (err: Error | null, profile?: FirefoxProfile) => void): void;
+    deleteDir(cb?: () => void): void;
+    _cleanOnExit(): void;
+    shouldDeleteOnExit(bool: boolean): void;
+    willDeleteOnExit(): boolean;
+    setPreference(key: string, value: boolean | string | number): void;
+    addExtension(extension: string, cb: (err: Error | null, addonDetails?: AddonDetails) => void): void;
+    addExtensions(extensions: string[], cb: (err?: Error | null) => void): void;
+    updatePreferences(): void;
+    path(): string;
+    canAcceptUntrustedCerts(): boolean;
+    setAcceptUntrustedCerts(val: boolean): void;
+    canAssumeUntrustedCertIssuer(): boolean;
+    setAssumeUntrustedCertIssuer(val: boolean): void;
+    nativeEventsEnabled(): boolean;
+    setNativeEventsEnabled(val: boolean): void;
+    encoded(cb: (err: any, encodedProfile?: string) => void): void;
+    encode: (cb: (err: any, encodedProfile?: string) => void) => void;
+    setProxy(proxy: ProxySettings): void;
+    _writeUserPrefs(userPrefs: Record<string, any>): void;
+    _readExistingUserjs(): void;
+    _installExtension(addon: string, cb: (err: Error | null, addonDetails?: AddonDetails) => void): void;
+    _addonDetails(addonPath: string, cb: (err: Error | null, details?: AddonDetails) => void): void;
+    _createTempFolder(prefix?: string): string;
+    _sanitizePref(val: any): any;
+    _setManualProxyPreference(key: string, setting?: string): void;
 }
-
-export = FirefoxProfile;
+export default FirefoxProfile;
+//# sourceMappingURL=firefox_profile.d.ts.map

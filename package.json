@@ -2,12 +2,29 @@
   "name": "firefox-profile",
   "version": "4.7.1",
   "description": "firefox profile for selenium WebDriverJs, admc/wd or any other node selenium driver that supports capabilities",
-  "main": "lib/firefox_profile",
+  "type": "module",
+  "main": "lib/firefox_profile.js",
+  "module": "lib/firefox_profile.js",
   "types": "lib/firefox_profile.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/firefox_profile.d.ts",
+      "import": "./lib/firefox_profile.js",
+      "require": "./lib/firefox_profile.js"
+    },
+    "./finder": {
+      "types": "./lib/profile_finder.d.ts",
+      "import": "./lib/profile_finder.js",
+      "require": "./lib/profile_finder.js"
+    }
+  },
   "directories": {
     "test": "test"
   },
   "scripts": {
+    "build": "tsc && node -e \"const fs=require('fs'),path=require('path'); const srcDir='lib/src'; if(fs.existsSync(srcDir)){for(const f of fs.readdirSync(srcDir)){fs.renameSync(path.join(srcDir,f), path.join('lib',f));}fs.rmdirSync(srcDir);}\"",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test && npm run build",
     "test": "vitest run"
   },
   "bin": {
@@ -72,16 +89,19 @@
     }
   ],
   "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsup": "^9.0.0",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "adm-zip": "~0.6.x",
+    "adm-zip": "~0.7.x",
     "fs-extra": "^11.2.0",
-    "ini": "^4.1.3",
+    "ini": "^7.0.0",
     "minimist": "^1.2.8",
     "xml2js": "^0.6.2"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   }
 }
