@@ -139,7 +139,7 @@ You can also copy an existing profile... Check the doc `FirefoxProfile.copy(...)
 
 It allows to copy (from profile name or profile directory) or create firefox profiles with installed extensions. Note that it does not allow to load user preferences... yet.
 
-Run `npm firefox-profile -h` to get the help message:
+Run `npm run firefox-profile -h` to get the help message:
 
 ```
 usage: firefox-profile [-v] [-p profilename || -c profile_dir] [-e extension_path1 [-e extension_path2]] [-o destination_dir || --ouput destination_dir || -b [file_path] || --base64 [file_path]]
