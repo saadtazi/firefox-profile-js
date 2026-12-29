@@ -206,10 +206,8 @@ export declare class FirefoxProfile {
      */
     encoded(cb: (err: any, encodedProfile?: string) => void): void;
     encoded(): Promise<string>;
-    encode: {
-        (cb: (err: any, encodedProfile?: string) => void): void;
-        (): Promise<string>;
-    };
+    encode(cb: (err: any, encodedProfile?: string) => void): void;
+    encode(): Promise<string>;
     /**
      * Set network proxy settings.
      *
@@ -258,4 +256,5 @@ export declare class FirefoxProfile {
     _setManualProxyPreference(key: string, setting?: string): void;
 }
 export default FirefoxProfile;
+export { FirefoxProfile as "module.exports" };
 //# sourceMappingURL=firefox_profile.d.ts.map

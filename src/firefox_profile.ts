@@ -282,7 +282,10 @@ export class FirefoxProfile {
   ): Promise<FirefoxProfile> | undefined {
     const promise = FirefoxProfile._copyAsync(options);
     if (cb) {
-      promise.then((res) => cb(null, res)).catch((err) => cb(err));
+      promise.then(
+        (res) => cb(null, res),
+        (err) => cb(err),
+      );
       return;
     }
     return promise;
@@ -331,7 +334,10 @@ export class FirefoxProfile {
   ): Promise<FirefoxProfile> | undefined {
     const promise = FirefoxProfile._copyFromUserProfileAsync(opts);
     if (cb) {
-      promise.then((res) => cb(null, res)).catch((err) => cb(err));
+      promise.then(
+        (res) => cb(null, res),
+        (err) => cb(err),
+      );
       return;
     }
     return promise;
@@ -455,7 +461,10 @@ export class FirefoxProfile {
   ): Promise<AddonDetails> | undefined {
     const promise = this._addExtensionAsync(extension);
     if (cb) {
-      promise.then((res) => cb(null, res)).catch((err) => cb(err));
+      promise.then(
+        (res) => cb(null, res),
+        (err) => cb(err),
+      );
       return;
     }
     return promise;
@@ -483,7 +492,10 @@ export class FirefoxProfile {
   ): Promise<void> | void {
     const promise = this._addExtensionsAsync(extensions);
     if (cb) {
-      promise.then(() => cb(null)).catch((err) => cb(err));
+      promise.then(
+        () => cb(null),
+        (err) => cb(err),
+      );
       return;
     }
     return promise;
@@ -583,13 +595,26 @@ export class FirefoxProfile {
   ): Promise<string> | undefined {
     const promise = this._encodedAsync();
     if (cb) {
-      promise.then((res) => cb(null, res)).catch((err) => cb(err));
+      promise.then(
+        (res) => cb(null, res),
+        (err) => cb(err),
+      );
       return;
     }
     return promise;
   }
 
-  encode = this.encoded;
+  encode(cb: (err: any, encodedProfile?: string) => void): void;
+  encode(): Promise<string>;
+  encode(
+    cb?: (err: any, encodedProfile?: string) => void,
+  ): Promise<string> | undefined {
+    if (cb) {
+      this.encoded(cb);
+      return;
+    }
+    return this.encoded();
+  }
 
   /**
    * Set network proxy settings.
@@ -864,3 +889,4 @@ export class FirefoxProfile {
 }
 
 export default FirefoxProfile;
+export { FirefoxProfile as "module.exports" };

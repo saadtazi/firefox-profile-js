@@ -1,7 +1,13 @@
-# 4.8.0
+# 5.0.0
 
-Full rewrite in typescript.
-Note: private method `_addonDetails()` now uses expected callback function, with params `(e: error, a: AddonDetails)`
+- **BREAKING / FIX**: Restored full CommonJS `require()` interop alongside ESM `import`.
+- **BREAKING**: Updated `engines.node` range to `^22.22.2 || ^24.15.0 || >=26` matching dependency requirements (`ini@7`).
+- **FIX**: Fixed the double callback bug across all async methods (`copy`, `copyFromUserProfile`, `addExtension`, `addExtensions`, `encoded`) when user callbacks throw.
+- **FIX**: Restored deep import support in `exports` map (`./lib/*`, `./package.json`).
+- **FIX**: Restored `FirefoxProfile.prototype.encode`.
+- **FIX**: Properly escape quotes, backslashes, and newlines in `setPreference()`. thanks to @sccdzmy!
+- **FIX**: Profiles with `IsRelative=0` now resolve to the correct absolute path.
+- Full rewrite in TypeScript. Note: private method `_addonDetails()` uses callback function with params `(e: Error | null, a: AddonDetails)`.
 
 # 4.7.1
 
