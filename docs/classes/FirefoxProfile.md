@@ -1,6 +1,6 @@
 [**firefox-profile**](../README.md)
 
-***
+---
 
 [firefox-profile](../README.md) / FirefoxProfile
 
@@ -33,12 +33,13 @@ If you need optimized async version, use `FirefoxProfile.copy(profileDirectory, 
 optional.
 
 If it is an object, it can contain the following option:
-* profileDirectory: the profile to copy. Not recommended: use FirefoxProfile.copy instead
-* destinationDirectory: where the profile will be stored. If not provided,
-   a tmp directory will be used WARNING: if the tmp directory will be deleted when the process will terminate.
+
+- profileDirectory: the profile to copy. Not recommended: use FirefoxProfile.copy instead
+- destinationDirectory: where the profile will be stored. If not provided,
+  a tmp directory will be used WARNING: if the tmp directory will be deleted when the process will terminate.
 
 if it is a string it will copy the directory synchronously
-  (not recommended at all, kept for backward compatibility).
+(not recommended at all, kept for backward compatibility).
 
 #### Returns
 
@@ -52,7 +53,7 @@ if it is a string it will copy the directory synchronously
 
 Defined in: [firefox\_profile.ts:158](https://github.com/saadtazi/firefox-profile-js/blob/397ac534b95834251cbca52d6966e3a6729ab36c/src/firefox_profile.ts#L158)
 
-***
+---
 
 ### \_deleteZippedProfile
 
@@ -60,7 +61,7 @@ Defined in: [firefox\_profile.ts:158](https://github.com/saadtazi/firefox-profil
 
 Defined in: [firefox\_profile.ts:159](https://github.com/saadtazi/firefox-profile-js/blob/397ac534b95834251cbca52d6966e3a6729ab36c/src/firefox_profile.ts#L159)
 
-***
+---
 
 ### \_preferencesModified
 
@@ -68,7 +69,7 @@ Defined in: [firefox\_profile.ts:159](https://github.com/saadtazi/firefox-profil
 
 Defined in: [firefox\_profile.ts:160](https://github.com/saadtazi/firefox-profile-js/blob/397ac534b95834251cbca52d6966e3a6729ab36c/src/firefox_profile.ts#L160)
 
-***
+---
 
 ### defaultPreferences
 
@@ -76,7 +77,7 @@ Defined in: [firefox\_profile.ts:160](https://github.com/saadtazi/firefox-profil
 
 Defined in: [firefox\_profile.ts:157](https://github.com/saadtazi/firefox-profile-js/blob/397ac534b95834251cbca52d6966e3a6729ab36c/src/firefox_profile.ts#L157)
 
-***
+---
 
 ### encode
 
@@ -114,7 +115,7 @@ for use with remote WebDriver JSON wire protocol
 
 `Promise`\<`string`\>
 
-***
+---
 
 ### extensionsDir
 
@@ -122,7 +123,7 @@ for use with remote WebDriver JSON wire protocol
 
 Defined in: [firefox\_profile.ts:161](https://github.com/saadtazi/firefox-profile-js/blob/397ac534b95834251cbca52d6966e3a6729ab36c/src/firefox_profile.ts#L161)
 
-***
+---
 
 ### onExit
 
@@ -134,7 +135,7 @@ Defined in: [firefox\_profile.ts:163](https://github.com/saadtazi/firefox-profil
 
 `void`
 
-***
+---
 
 ### onSigInt
 
@@ -146,7 +147,7 @@ Defined in: [firefox\_profile.ts:164](https://github.com/saadtazi/firefox-profil
 
 `void`
 
-***
+---
 
 ### profileDir
 
@@ -154,7 +155,7 @@ Defined in: [firefox\_profile.ts:164](https://github.com/saadtazi/firefox-profil
 
 Defined in: [firefox\_profile.ts:156](https://github.com/saadtazi/firefox-profile-js/blob/397ac534b95834251cbca52d6966e3a6729ab36c/src/firefox_profile.ts#L156)
 
-***
+---
 
 ### userPrefs
 
@@ -162,11 +163,11 @@ Defined in: [firefox\_profile.ts:156](https://github.com/saadtazi/firefox-profil
 
 Defined in: [firefox\_profile.ts:162](https://github.com/saadtazi/firefox-profile-js/blob/397ac534b95834251cbca52d6966e3a6729ab36c/src/firefox_profile.ts#L162)
 
-***
+---
 
 ### Finder
 
-> `static` **Finder**: *typeof* `ProfileFinder` = `ProfileFinder`
+> `static` **Finder**: _typeof_ `ProfileFinder` = `ProfileFinder`
 
 Defined in: [firefox\_profile.ts:166](https://github.com/saadtazi/firefox-profile-js/blob/397ac534b95834251cbca52d6966e3a6729ab36c/src/firefox_profile.ts#L166)
 
@@ -188,7 +189,7 @@ Defined in: [firefox\_profile.ts:399](https://github.com/saadtazi/firefox-profil
 
 `Promise`\<[`AddonDetails`](../interfaces/AddonDetails.md)\>
 
-***
+---
 
 ### \_addExtensionsAsync()
 
@@ -206,7 +207,7 @@ Defined in: [firefox\_profile.ts:422](https://github.com/saadtazi/firefox-profil
 
 `Promise`\<`void`\>
 
-***
+---
 
 ### \_addonDetails()
 
@@ -228,7 +229,7 @@ Defined in: [firefox\_profile.ts:672](https://github.com/saadtazi/firefox-profil
 
 `void`
 
-***
+---
 
 ### \_cleanOnExit()
 
@@ -246,7 +247,7 @@ should not be called directly. process.on('exit') cannot be asynchronous: async 
 
 `void`
 
-***
+---
 
 ### \_copy()
 
@@ -268,7 +269,7 @@ Defined in: [firefox\_profile.ts:224](https://github.com/saadtazi/firefox-profil
 
 `void`
 
-***
+---
 
 ### \_createTempFolder()
 
@@ -286,7 +287,7 @@ Defined in: [firefox\_profile.ts:774](https://github.com/saadtazi/firefox-profil
 
 `string`
 
-***
+---
 
 ### \_encodedAsync()
 
@@ -298,7 +299,7 @@ Defined in: [firefox\_profile.ts:518](https://github.com/saadtazi/firefox-profil
 
 `Promise`\<`string`\>
 
-***
+---
 
 ### \_installExtension()
 
@@ -320,7 +321,7 @@ Defined in: [firefox\_profile.ts:626](https://github.com/saadtazi/firefox-profil
 
 `void`
 
-***
+---
 
 ### \_readExistingUserjs()
 
@@ -332,7 +333,7 @@ Defined in: [firefox\_profile.ts:614](https://github.com/saadtazi/firefox-profil
 
 `void`
 
-***
+---
 
 ### \_sanitizePref()
 
@@ -350,7 +351,7 @@ Defined in: [firefox\_profile.ts:780](https://github.com/saadtazi/firefox-profil
 
 `any`
 
-***
+---
 
 ### \_setManualProxyPreference()
 
@@ -372,7 +373,7 @@ Defined in: [firefox\_profile.ts:791](https://github.com/saadtazi/firefox-profil
 
 `void`
 
-***
+---
 
 ### \_writeUserPrefs()
 
@@ -390,7 +391,7 @@ Defined in: [firefox\_profile.ts:606](https://github.com/saadtazi/firefox-profil
 
 `void`
 
-***
+---
 
 ### addExtension()
 
@@ -440,7 +441,7 @@ path to a xpi extension file or a unziped extension folder
 
 `Promise`\<[`AddonDetails`](../interfaces/AddonDetails.md)\>
 
-***
+---
 
 ### addExtensions()
 
@@ -490,7 +491,7 @@ arrays of paths to xpi extension files or unziped extension folders
 
 `Promise`\<`void`\>
 
-***
+---
 
 ### canAcceptUntrustedCerts()
 
@@ -504,7 +505,7 @@ Defined in: [firefox\_profile.ts:467](https://github.com/saadtazi/firefox-profil
 
 true if webdriver can accept untrusted certificates
 
-***
+---
 
 ### canAssumeUntrustedCertIssuer()
 
@@ -518,7 +519,7 @@ Defined in: [firefox\_profile.ts:485](https://github.com/saadtazi/firefox-profil
 
 true if webdriver can assume untrusted certificate issuer
 
-***
+---
 
 ### deleteDir()
 
@@ -537,13 +538,13 @@ Call it only if you do not need the profile. Otherwise use at your own risk.
 () => `void`
 
 a callback function with boolean parameter (false if the dir is not found)
-       that will be called when the profileDir is deleted
+that will be called when the profileDir is deleted
 
 #### Returns
 
 `void`
 
-***
+---
 
 ### encoded()
 
@@ -581,7 +582,7 @@ for use with remote WebDriver JSON wire protocol
 
 `Promise`\<`string`\>
 
-***
+---
 
 ### nativeEventsEnabled()
 
@@ -595,7 +596,7 @@ Defined in: [firefox\_profile.ts:503](https://github.com/saadtazi/firefox-profil
 
 true if native events are enabled
 
-***
+---
 
 ### path()
 
@@ -609,7 +610,7 @@ Defined in: [firefox\_profile.ts:460](https://github.com/saadtazi/firefox-profil
 
 path of the profile extension directory
 
-***
+---
 
 ### setAcceptUntrustedCerts()
 
@@ -631,7 +632,7 @@ to accept untrusted certificates, false otherwise.
 
 `void`
 
-***
+---
 
 ### setAssumeUntrustedCertIssuer()
 
@@ -653,7 +654,7 @@ to make webdriver assume untrusted issuer.
 
 `void`
 
-***
+---
 
 ### setNativeEventsEnabled()
 
@@ -675,7 +676,7 @@ true to enable native events.
 
 `void`
 
-***
+---
 
 ### setPreference()
 
@@ -712,7 +713,7 @@ the user preference value
 
 http://kb.mozillazine.org/About:config_entries about:config
 
-***
+---
 
 ### setProxy()
 
@@ -725,35 +726,35 @@ Set network proxy settings.
 The parameter `proxy` is a hash which structure depends on the value of mandatory `proxyType` key,
 which takes one of the following string values:
 
-* `direct` - direct connection (no proxy)
-* `system` - use operating system proxy settings
-* `pac` - use automatic proxy configuration set based on the value of `autoconfigUrl` key
-* `manual` - manual proxy settings defined separately for different protocols using values from following keys:
-`ftpProxy`, `httpProxy`, `sslProxy`, `socksProxy`
+- `direct` - direct connection (no proxy)
+- `system` - use operating system proxy settings
+- `pac` - use automatic proxy configuration set based on the value of `autoconfigUrl` key
+- `manual` - manual proxy settings defined separately for different protocols using values from following keys:
+  `ftpProxy`, `httpProxy`, `sslProxy`, `socksProxy`
 
 Examples:
 
-* set automatic proxy:
+- set automatic proxy:
 
-     profile.setProxy({
-         proxyType: 'pac',
-         autoconfigUrl: 'http://myserver/proxy.pac'
-     });
+  profile.setProxy({
+  proxyType: 'pac',
+  autoconfigUrl: 'http://myserver/proxy.pac'
+  });
 
-* set manual http proxy:
+- set manual http proxy:
 
-     profile.setProxy({
-         proxyType: 'manual',
-         httpProxy: '127.0.0.1:8080'
-     });
+  profile.setProxy({
+  proxyType: 'manual',
+  httpProxy: '127.0.0.1:8080'
+  });
 
-* set manual http and https proxy:
+- set manual http and https proxy:
 
-     profile.setProxy({
-         proxyType: 'manual',
-         httpProxy: '127.0.0.1:8080',
-         sslProxy: '127.0.0.1:8080'
-     });
+  profile.setProxy({
+  proxyType: 'manual',
+  httpProxy: '127.0.0.1:8080',
+  sslProxy: '127.0.0.1:8080'
+  });
 
 #### Parameters
 
@@ -767,7 +768,7 @@ a proxy hash, mandatory key `proxyType`
 
 `void`
 
-***
+---
 
 ### shouldDeleteOnExit()
 
@@ -778,8 +779,9 @@ Defined in: [firefox\_profile.ts:359](https://github.com/saadtazi/firefox-profil
 Specify if the profile Directory should be deleted on process.exit()
 
 Note: by default:
-* if the constructor is called without param: the new profile directory is deleted
-* if the constructor is called with param (path to profile dir): the dir is copied at init and the copy is deleted on exit
+
+- if the constructor is called without param: the new profile directory is deleted
+- if the constructor is called with param (path to profile dir): the dir is copied at init and the copy is deleted on exit
 
 #### Parameters
 
@@ -793,7 +795,7 @@ true if should delete on exit
 
 `void`
 
-***
+---
 
 ### updatePreferences()
 
@@ -810,7 +812,7 @@ updatePreferences() is automatically called when encoded() is called
 
 `void`
 
-***
+---
 
 ### willDeleteOnExit()
 
@@ -826,7 +828,7 @@ returns true if the profile directory will be deleted on process.exit()
 
 true if (default)
 
-***
+---
 
 ### \_copyAsync()
 
@@ -844,7 +846,7 @@ Defined in: [firefox\_profile.ts:236](https://github.com/saadtazi/firefox-profil
 
 `Promise`\<`FirefoxProfile`\>
 
-***
+---
 
 ### \_copyFromUserProfileAsync()
 
@@ -862,7 +864,7 @@ Defined in: [firefox\_profile.ts:272](https://github.com/saadtazi/firefox-profil
 
 `Promise`\<`FirefoxProfile`\>
 
-***
+---
 
 ### copy()
 
@@ -881,9 +883,10 @@ creates a profile Profile from an existing firefox profile directory asynchronou
 [`ConstructorOptions`](../interfaces/ConstructorOptions.md) \| `string`
 
 if it is an object, the following properties are available:
-* profileDirectory - required - the profile to copy.
-* destinationDirectory: where the profile will be stored. If not provided,
-   a tmp directory will be used. WARNING: if the tmp directory will be deleted when the process exits.
+
+- profileDirectory - required - the profile to copy.
+- destinationDirectory: where the profile will be stored. If not provided,
+  a tmp directory will be used. WARNING: if the tmp directory will be deleted when the process exits.
 
 ###### cb
 
@@ -908,15 +911,16 @@ creates a profile Profile from an existing firefox profile directory asynchronou
 [`ConstructorOptions`](../interfaces/ConstructorOptions.md) \| `string`
 
 if it is an object, the following properties are available:
-* profileDirectory - required - the profile to copy.
-* destinationDirectory: where the profile will be stored. If not provided,
-   a tmp directory will be used. WARNING: if the tmp directory will be deleted when the process exits.
+
+- profileDirectory - required - the profile to copy.
+- destinationDirectory: where the profile will be stored. If not provided,
+  a tmp directory will be used. WARNING: if the tmp directory will be deleted when the process exits.
 
 ##### Returns
 
 `Promise`\<`FirefoxProfile`\>
 
-***
+---
 
 ### copyFromUserProfile()
 
@@ -934,10 +938,7 @@ copy a profile from the current user profile
 
 [`CopyFromUserProfileOptions`](../interfaces/CopyFromUserProfileOptions.md)
 
-an object with the following properties:
-     - name: property is mandatory.
-     - userProfilePath optional and passed to Finder constructor.
-     - destinationDirectory optional
+an object with the following properties: - name: property is mandatory. - userProfilePath optional and passed to Finder constructor. - destinationDirectory optional
 
 ###### cb
 
@@ -961,10 +962,7 @@ copy a profile from the current user profile
 
 [`CopyFromUserProfileOptions`](../interfaces/CopyFromUserProfileOptions.md)
 
-an object with the following properties:
-     - name: property is mandatory.
-     - userProfilePath optional and passed to Finder constructor.
-     - destinationDirectory optional
+an object with the following properties: - name: property is mandatory. - userProfilePath optional and passed to Finder constructor. - destinationDirectory optional
 
 ##### Returns
 

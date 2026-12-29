@@ -1,19 +1,19 @@
-import os from 'os';
-import fs from 'fs';
-import path from 'path';
-import ini from 'ini';
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import ini from "ini";
 
 function locateLinuxDirectory(): string {
-  const userHomeDir = process.env.HOME || '';
+  const userHomeDir = process.env.HOME || "";
 
   const homes = [
-    path.join(userHomeDir, 'snap/firefox/common', '.mozilla/firefox'),
-    path.join(userHomeDir, 'snap/firefox/common', '.config/mozilla/firefox'),
-    path.join(userHomeDir, '.var/app/org.mozilla.firefox', '.mozilla/firefox'),
+    path.join(userHomeDir, "snap/firefox/common", ".mozilla/firefox"),
+    path.join(userHomeDir, "snap/firefox/common", ".config/mozilla/firefox"),
+    path.join(userHomeDir, ".var/app/org.mozilla.firefox", ".mozilla/firefox"),
     path.join(
       userHomeDir,
-      '.var/app/org.mozilla.firefox',
-      '.config/mozilla/firefox'
+      ".var/app/org.mozilla.firefox",
+      ".config/mozilla/firefox",
     ),
   ];
   for (let i = 0; i < homes.length; i++) {
@@ -22,19 +22,19 @@ function locateLinuxDirectory(): string {
       return dir;
     }
   }
-  const defaultLocation = path.join(userHomeDir, '.mozilla/firefox');
+  const defaultLocation = path.join(userHomeDir, ".mozilla/firefox");
 
   if (fs.existsSync(defaultLocation)) {
     return defaultLocation;
   }
 
   const configDir = path.join(
-    process.env.XDG_CONFIG_HOME || path.join(userHomeDir, '.config'),
-    'mozilla/firefox'
+    process.env.XDG_CONFIG_HOME || path.join(userHomeDir, ".config"),
+    "mozilla/firefox",
   );
 
   if (!fs.existsSync(configDir)) {
-    console.warn('detected firefox profile directory:', configDir, 'not found');
+    console.warn("detected firefox profile directory:", configDir, "not found");
   }
 
   return configDir;
@@ -43,17 +43,17 @@ function locateLinuxDirectory(): string {
 export function locateUserDirectory(platform?: string): string {
   const plat = platform || os.platform();
   switch (plat) {
-    case 'darwin':
+    case "darwin":
       return path.join(
-        process.env.HOME || '',
-        '/Library/Application Support/Firefox'
+        process.env.HOME || "",
+        "/Library/Application Support/Firefox",
       );
-    case 'linux':
+    case "linux":
       return locateLinuxDirectory();
-    case 'win32':
-      return path.join(process.env.APPDATA || '', '/Mozilla/Firefox');
+    case "win32":
+      return path.join(process.env.APPDATA || "", "/Mozilla/Firefox");
     default:
-      throw new Error('unsupported platform ' + plat);
+      throw new Error(`unsupported platform ${plat}`);
   }
 }
 
@@ -75,45 +75,50 @@ export class ProfileFinder {
       cb(null, this.profiles);
       return;
     }
-
-    const self = this;
     fs.readFile(
-      path.join(this.directory, 'profiles.ini'),
-      { encoding: 'utf8' },
-      function (err, data) {
+      path.join(this.directory, "profiles.ini"),
+      { encoding: "utf8" },
+      (err, data) => {
         if (err) {
           cb(err);
           return;
         }
-        Object.entries(ini.parse(data)).forEach(function ([key, value]: [string, any]) {
-          if (typeof key === 'string' && key.match(/^Profile/)) {
-            self.profiles.push(value);
+        const parsed = ini.parse(data);
+        for (const [key, value] of Object.entries(parsed)) {
+          if (typeof key === "string" && key.match(/^Profile/)) {
+            this.profiles.push(value);
           }
-        });
-        self.hasReadProfiles = true;
-        cb(null, self.profiles);
-      }
+        }
+        this.hasReadProfiles = true;
+        cb(null, this.profiles);
+      },
     );
   }
 
-  getPath(name: string, cb?: (err: Error | null, path?: string) => void): string | undefined {
+  getPath(
+    name: string,
+    cb?: (err: Error | null, path?: string) => void,
+  ): string | undefined {
     const self = this;
-    function findInProfiles(name: string, cb?: (err: Error | null, path?: string) => void): string | undefined {
+    function findInProfiles(
+      name: string,
+      cb?: (err: Error | null, path?: string) => void,
+    ): string | undefined {
       let pathFound: string | undefined;
-      const found = self.profiles.find(function (profile: any) {
-        return profile.Name === name;
-      });
+      const found = self.profiles.find((profile: any) => profile.Name === name);
       if (found) {
-        pathFound = found.IsRelative === '1' || found.IsRelative === 1 || found.IsRelative === true
-          ? path.join(self.directory, found.Path)
-          : found.Path;
+        pathFound =
+          found.IsRelative === "1" ||
+          found.IsRelative === 1 ||
+          found.IsRelative === true
+            ? path.join(self.directory, found.Path)
+            : found.Path;
       }
-      cb &&
-        cb(found ? null : new Error('cannot find profile ' + name), pathFound);
+      cb?.(found ? null : new Error(`cannot find profile ${name}`), pathFound);
       return pathFound;
     }
     if (!this.hasReadProfiles) {
-      this.readProfiles(function () {
+      this.readProfiles(() => {
         findInProfiles(name, cb);
       });
       return undefined;

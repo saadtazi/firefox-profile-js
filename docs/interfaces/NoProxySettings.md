@@ -1,6 +1,6 @@
 [**firefox-profile**](../README.md)
 
-***
+---
 
 [firefox-profile](../README.md) / NoProxySettings
 

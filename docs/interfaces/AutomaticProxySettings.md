@@ -1,6 +1,6 @@
 [**firefox-profile**](../README.md)
 
-***
+---
 
 [firefox-profile](../README.md) / AutomaticProxySettings
 
@@ -16,7 +16,7 @@ Defined in: [firefox\_profile.ts:28](https://github.com/saadtazi/firefox-profile
 
 Defined in: [firefox\_profile.ts:30](https://github.com/saadtazi/firefox-profile-js/blob/397ac534b95834251cbca52d6966e3a6729ab36c/src/firefox_profile.ts#L30)
 
-***
+---
 
 ### autoConfigUrl?
 
@@ -24,7 +24,7 @@ Defined in: [firefox\_profile.ts:30](https://github.com/saadtazi/firefox-profile
 
 Defined in: [firefox\_profile.ts:31](https://github.com/saadtazi/firefox-profile-js/blob/397ac534b95834251cbca52d6966e3a6729ab36c/src/firefox_profile.ts#L31)
 
-***
+---
 
 ### proxyType
 
