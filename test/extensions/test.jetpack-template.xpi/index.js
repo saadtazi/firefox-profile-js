@@ -1,1 +1,1 @@
-console.log('test.jetpack-template.xpi');
+console.log("test.jetpack-template.xpi");

@@ -27,7 +27,9 @@ examples/                  # Usage examples
 
 | Command | Purpose |
 |---------|---------|
-| `npm run build` | Compile TypeScript source files to ESM JS & `.d.ts` in `lib/` |
+| `npm run build` | Compile TypeScript source files to ESM JS & `.d.ts` in `lib/` (includes `npm run lint`) |
+| `npm run lint` | Run Biome linting checks |
+| `npm run format` | Auto-format with Biome |
 | `npm test` | Run full test suite (Vitest) |
 
 The test suite is configured via `vitest.config.mjs`. **Do not add a `setupFiles` entry or mutate globals from setup files** — each spec file manages its own `beforeEach`/`afterEach` lifecycle directly.
@@ -44,7 +46,7 @@ The test suite is configured via `vitest.config.mjs`. **Do not add a `setupFiles
 - **Blocks**: Curly braces required for every block/scope.
 - **Modules**: ESM `import`/`export`. Use `.mjs` or `.js` with top-level `import` — no CommonJS `require()` / `module.exports`.
 
-Before committing, run `npx jshint .` to catch style issues early (lints `lib/` and `test/`; the library itself still uses CJS-style `require` internally for compatibility).
+Before committing, run `npm run lint` to catch style issues early.
 
 ## API patterns (historical note)
 
