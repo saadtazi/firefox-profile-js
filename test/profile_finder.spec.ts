@@ -6,9 +6,9 @@ import Finder from '../lib/profile_finder.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-let finder;
-let locateDirSpy;
-let readProfilesSpy;
+let finder: any;
+let locateDirSpy: any;
+let readProfilesSpy: any;
 
 describe('profile_finder', function () {
   afterEach(function () {
@@ -61,7 +61,7 @@ describe('profile_finder', function () {
   describe('#readProfiles', function () {
     it('should return only profiles from profiles.ini', async function () {
       finder = new Finder(__dirname);
-      const profiles = await promisify(finder.readProfiles.bind(finder))();
+      const profiles: any = await promisify(finder.readProfiles.bind(finder))();
       expect(profiles).toHaveLength(3);
       expect(profiles[0]).toEqual({
         Name: 'default',

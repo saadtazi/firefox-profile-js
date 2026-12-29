@@ -28,7 +28,7 @@ afterEach(() => {
 });
 
 describe('firefox_profile', function () {
-  let fp;
+  let fp: any;
 
   beforeEach(function () {
     fp = new FirefoxProfile({});
@@ -232,7 +232,7 @@ describe('firefox_profile', function () {
 
   describe('#updatePreferences', function () {
     // compat node 0.8 & 0.10
-    const encoding =
+    const encoding: any =
       process.version.indexOf('v0.8.') === 0 ? 'utf8' : { encoding: 'utf8' };
 
     describe('should correctly output a string value in user.js', function () {
@@ -270,7 +270,7 @@ describe('firefox_profile', function () {
   });
 
   describe('#encoded', function () {
-    let spy;
+    let spy: any;
 
     beforeEach(function () {
       spy = vi.spyOn(fp, 'updatePreferences');
@@ -295,10 +295,10 @@ describe('firefox_profile', function () {
   });
 
   describe('#_addonDetails', function () {
-    const getAddonDetails = (p) => promisify(fp._addonDetails.bind(fp))(p);
+    const getAddonDetails = (p: string) => promisify(fp._addonDetails.bind(fp))(p);
 
     it('should correctly retrieve addon details from rdf that does not use namespace', async function () {
-      const extDetails = await getAddonDetails(
+      const extDetails: any = await getAddonDetails(
         path.join(__dirname, 'extensions/test.no-namespace-template.xpi')
       );
       expect(extDetails.id).toBe('no-namespace@test.test');
@@ -309,7 +309,7 @@ describe('firefox_profile', function () {
     });
 
     it('should correctly retrieve addon details from rdf that uses namespace', async function () {
-      const extDetails = await getAddonDetails(
+      const extDetails: any = await getAddonDetails(
         path.join(__dirname, 'extensions/test.template.xpi')
       );
       expect(extDetails.id).toBe('with-namespace@test.test');
@@ -320,7 +320,7 @@ describe('firefox_profile', function () {
     });
 
     it('should correctly retrieve addon details from addon that does not use install.rdf', async function () {
-      const extDetails = await getAddonDetails(
+      const extDetails: any = await getAddonDetails(
         path.join(__dirname, 'extensions/test.jetpack-template.xpi')
       );
       expect(extDetails.id).toBe('jetpack-addon@test.test');
@@ -396,7 +396,7 @@ describe('firefox_profile', function () {
     });
 
     it('should return the addon details gathered from install.rdf', async function () {
-      const addonDetails = await promisify(fp.addExtension.bind(fp))(
+      const addonDetails: any = await promisify(fp.addExtension.bind(fp))(
         path.join(__dirname, 'extensions/png-extension.xpi')
       );
       expect(addonDetails.id).toBe('id@test.test');
@@ -405,7 +405,7 @@ describe('firefox_profile', function () {
     });
 
     it('should return the addon details gathered from package.json', async function () {
-      const addonDetails = await promisify(fp.addExtension.bind(fp))(
+      const addonDetails: any = await promisify(fp.addExtension.bind(fp))(
         path.join(__dirname, 'extensions/jetpack-extension.xpi')
       );
       expect(addonDetails.id).toBe('jetpack-addon@test.test');
@@ -414,7 +414,7 @@ describe('firefox_profile', function () {
     });
 
     it('should return the addon details gathered from manifest.json', async function () {
-      const addonDetails = await promisify(fp.addExtension.bind(fp))(
+      const addonDetails: any = await promisify(fp.addExtension.bind(fp))(
         path.join(__dirname, 'extensions/webextension.xpi')
       );
       expect(addonDetails.id).toBe('webextension@test.test');
@@ -423,7 +423,7 @@ describe('firefox_profile', function () {
     });
 
     it("should read id from manifest.json's browser_specific_settings", async function () {
-      const addonDetails = await promisify(fp.addExtension.bind(fp))(
+      const addonDetails: any = await promisify(fp.addExtension.bind(fp))(
         path.join(
           __dirname,
           'extensions/webextension.browser_specific_settings.xpi'
