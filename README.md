@@ -1,6 +1,5 @@
 # firefox-profile-js
 
-[![Build Status](https://travis-ci.org/saadtazi/firefox-profile-js.png)](https://travis-ci.org/saadtazi/firefox-profile-js)
 [![Coverage Status](https://coveralls.io/repos/saadtazi/firefox-profile-js/badge.png)](https://coveralls.io/r/saadtazi/firefox-profile-js)
 [![Dependency Status](https://david-dm.org/saadtazi/firefox-profile-js.png)](https://david-dm.org/saadtazi/firefox-profile-js)
 [![Selenium Test Status](https://saucelabs.com/buildstatus/saadtazi)](https://saucelabs.com/u/saadtazi)
@@ -173,15 +172,11 @@ Requires [apidox](https://github.com/codeactual/apidox) - listed in devDependenc
 
 ## Tests
 
-    mocha
-    # or
-    grunt mochacov:unit
+```sh
+npm test
+```
 
-## Coverage
-
-    grunt mochacov:coverage
-
-Generates doc/coverage.html
+Runs the full test suite with [Vitest](https://vitest.dev/).
 
 ## TODO
 
