@@ -2,8 +2,9 @@ export default {
   test: {
     globals: true,
     fileParallelism: false,
-    include: ['test/**/*.spec.ts'],
+    pool: 'forks',
+    include: ['test/**/*.spec.{js,ts}'],
     exclude: ['node_modules', 'dist', '**/.next/**'],
-    testTimeout: 15000,
+    testTimeout: 45000,
   },
 };

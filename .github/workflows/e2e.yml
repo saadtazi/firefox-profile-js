@@ -1,0 +1,39 @@
+name: E2E Tests
+
+on:
+  - push
+  - pull_request
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build library
+        run: npm run build
+
+      - name: Setup Firefox
+        uses: browser-actions/setup-firefox@v1
+        with:
+          firefox-version: latest
+
+      - name: Check browser version
+        run: |
+          firefox --version
+
+      - name: Run test suite
+        run: npm test
+        env:
+          MOZ_HEADLESS: '1'
