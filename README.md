@@ -33,7 +33,7 @@ It also contains a [command line interface](#command-line-interface) that allows
 
 ## Installation
 
-~~"real" npm support is on its way... soon... maybe... Open an issue if you need it...~~ Use npm:
+Use npm:
 
 ```
 npm install firefox-profile
@@ -44,6 +44,8 @@ or `yarn`:
 ```
 yarn add firefox-profile
 ```
+
+Written in TypeScript, with full TypeScript definitions included and built as ESM (with CommonJS backward compatibility).
 
 ## Usage
 

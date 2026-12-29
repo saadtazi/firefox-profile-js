@@ -295,7 +295,7 @@ describe('firefox_profile', function () {
   });
 
   describe('#_addonDetails', function () {
-    const getAddonDetails = (path) => new Promise((resolve) => fp._addonDetails(path, resolve));
+    const getAddonDetails = (p) => promisify(fp._addonDetails.bind(fp))(p);
 
     it('should correctly retrieve addon details from rdf that does not use namespace', async function () {
       const extDetails = await getAddonDetails(
