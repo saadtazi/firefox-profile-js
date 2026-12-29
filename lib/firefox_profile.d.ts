@@ -1,4 +1,4 @@
-import ProfileFinder from './profile_finder.js';
+import ProfileFinder from "./profile_finder.js";
 export interface ConstructorOptions {
     profileDirectory?: string;
     destinationDirectory?: string;
@@ -9,18 +9,18 @@ export interface CopyFromUserProfileOptions {
     destinationDirectory?: string;
 }
 export interface NoProxySettings {
-    proxyType: 'direct';
+    proxyType: "direct";
 }
 export interface SystemProxySettings {
-    proxyType: 'system';
+    proxyType: "system";
 }
 export interface AutomaticProxySettings {
-    proxyType: 'pac';
+    proxyType: "pac";
     autoconfigUrl: string;
     autoConfigUrl?: string;
 }
 export interface ManualProxySettings {
-    proxyType: 'manual';
+    proxyType: "manual";
     ftpProxy?: string;
     httpProxy?: string;
     sslProxy?: string;

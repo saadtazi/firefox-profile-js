@@ -1,6 +1,6 @@
 **firefox-profile**
 
-***
+---
 
 # firefox-profile
 

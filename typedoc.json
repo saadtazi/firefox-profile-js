@@ -1,5 +1,5 @@
 {
-  "entryPoints": ["src/firefox_profile.ts"],
-  "out": "doc",
-  "plugin": ["typedoc-plugin-markdown"]
+	"entryPoints": ["src/firefox_profile.ts"],
+	"out": "doc",
+	"plugin": ["typedoc-plugin-markdown"]
 }
