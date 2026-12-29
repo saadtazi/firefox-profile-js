@@ -1,3 +1,8 @@
+# 4.8.0
+
+Full rewrite in typescript.
+Note: private method `_addonDetails()` now uses expected callback function, with params `(e: error, a: AddonDetails)`
+
 # 4.7.1
 
 bump adm-zip package.

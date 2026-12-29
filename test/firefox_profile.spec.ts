@@ -143,9 +143,78 @@ describe("firefox_profile", () => {
       );
     });
 
+    it("should escape quotes, backslashes, and newlines in string values", () => {
+      fp.setPreference("test.quoted.value", '"bar"');
+      fp.setPreference("test.json.value", '{"a": "1", "b": "2"}');
+      fp.setPreference("test.backslash.value", "C:\\Users\\test");
+      fp.setPreference("test.multiline.value", "line1\nline2\nline3");
+
+      expect(fp.defaultPreferences).toHaveProperty(
+        "test.quoted.value",
+        '"\\"bar\\""',
+      );
+      expect(fp.defaultPreferences).toHaveProperty(
+        "test.json.value",
+        '"{\\"a\\": \\"1\\", \\"b\\": \\"2\\"}"',
+      );
+      expect(fp.defaultPreferences).toHaveProperty(
+        "test.backslash.value",
+        '"C:\\\\Users\\\\test"',
+      );
+      expect(fp.defaultPreferences).toHaveProperty(
+        "test.multiline.value",
+        '"line1\\nline2\\nline3"',
+      );
+
+      fp.updatePreferences();
+      const userPrefsContent = fs.readFileSync(fp.userPrefs, "utf8");
+      expect(userPrefsContent).toContain(
+        'user_pref("test.quoted.value", "\\"bar\\"");\n',
+      );
+      expect(userPrefsContent).toContain(
+        'user_pref("test.json.value", "{\\"a\\": \\"1\\", \\"b\\": \\"2\\"}");\n',
+      );
+      expect(userPrefsContent).toContain(
+        'user_pref("test.backslash.value", "C:\\\\Users\\\\test");\n',
+      );
+      expect(userPrefsContent).toContain(
+        'user_pref("test.multiline.value", "line1\\nline2\\nline3");\n',
+      );
+    });
+
+    it("should round-trip escaped string preferences when copying an existing profile", () => {
+      fp.setPreference("test.quoted.value", '"bar"');
+      fp.setPreference("test.json.value", '{"a": "1", "b": "2"}');
+      fp.updatePreferences();
+
+      const copied = new FirefoxProfile(fp.profileDir);
+      try {
+        expect(copied.defaultPreferences).toHaveProperty(
+          "test.quoted.value",
+          '"\\"bar\\""',
+        );
+        expect(copied.defaultPreferences).toHaveProperty(
+          "test.json.value",
+          '"{\\"a\\": \\"1\\", \\"b\\": \\"2\\"}"',
+        );
+      } finally {
+        copied.deleteDir();
+      }
+    });
+
     it("should correctly store boolean values", () => {
       fp.setPreference("test.true.boolean", true);
+      fp.setPreference("test.false.boolean", false);
       expect(fp.defaultPreferences).toHaveProperty("test.true.boolean", "true");
+      expect(fp.defaultPreferences).toHaveProperty(
+        "test.false.boolean",
+        "false",
+      );
+    });
+
+    it("should correctly store integer values", () => {
+      fp.setPreference("test.int.value", 42);
+      expect(fp.defaultPreferences).toHaveProperty("test.int.value", "42");
     });
   });
 
